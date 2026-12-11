@@ -1,0 +1,17 @@
+{
+  "name": "ARSILA - Arsip Sungai Lala",
+  "short_name": "ARSILA",
+  "description": "Arsip Digital dan Disposisi Kantor Camat Sungai Lala",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#F6F6F3",
+  "theme_color": "#7A1F3D",
+  "lang": "id",
+  "icons": [
+    {"src": "ikon/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any"},
+    {"src": "ikon/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any"},
+    {"src": "ikon/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}
+  ]
+}
