@@ -2,6 +2,7 @@
 <html lang="id">
 <head>
 <meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#7A1F3D">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" type="image/png" sizes="32x32" href="ikon/favicon-32.png">
@@ -28,11 +29,17 @@ label{display:block;font-size:12px;font-weight:600;color:var(--abu);margin:10px 
 .kartu{background:#fff;border:1px solid var(--garis);border-radius:14px;padding:16px;margin-bottom:14px}
 .baris{display:flex;gap:10px;flex-wrap:wrap}.baris>*{flex:1;min-width:150px}
 /* login */
-#login{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:18px}
-.lbox{width:100%;max-width:420px;background:#fff;border:1px solid var(--garis);border-radius:20px;padding:26px;text-align:center;box-shadow:0 10px 30px rgba(122,31,61,.08)}
-.lbox .logos{display:flex;justify-content:center;align-items:center;gap:14px;margin-bottom:12px}.lbox .logos img{height:64px}
-.lbox h1{color:var(--utama);letter-spacing:3px;font-size:26px}.lbox small{color:var(--aksen);letter-spacing:3px;font-weight:600;font-size:10px}
-.lbox form{text-align:left;margin-top:18px}
+#login{min-height:100vh;min-height:100dvh;display:flex;align-items:center;justify-content:center;padding:18px}
+.lbox{width:100%;max-width:420px;background:#fff;border-radius:22px;overflow:hidden;box-shadow:0 18px 50px rgba(42,10,22,.28)}
+.lm{background:linear-gradient(150deg,#8E2A4C,#5E142D);color:#fff;display:flex;align-items:center;gap:16px;padding:22px 24px}
+.lm img{width:76px;height:76px;object-fit:contain;flex:none;background:#fff;border-radius:50%;padding:3px;box-shadow:0 0 0 3px rgba(233,207,148,.75)}
+.lm h1{letter-spacing:4px;font-size:27px;line-height:1.1}.lm small{color:#E9CF94;letter-spacing:2.5px;font-weight:600;font-size:10px}.lm p{margin:6px 0 0;font-size:12px;line-height:1.45;color:#F4E3E8}
+.lf{padding:20px 24px 16px;text-align:center}.lf form{text-align:left}.lf form input{padding:12px 13px;font-size:16px}.lf #lbtn{width:100%;margin-top:16px;padding:13px;font-size:15px}
+.lf .lk{margin:12px 0 0;font-size:12px}.lf .ft{padding:8px 0 0;font-size:11px}#siapB .cp{background:none;border:0;color:var(--abu);font:inherit;font-size:11px;text-decoration:underline;cursor:pointer;padding:8px}
+@media(max-width:360px){.lm{padding:16px;gap:12px}.lm img{width:60px;height:60px}.lm h1{font-size:22px}.lf{padding:16px}}
+@media(min-width:900px){.lbox{max-width:860px;display:grid;grid-template-columns:1fr 1.1fr}.lm{flex-direction:column;justify-content:center;text-align:center;gap:22px;padding:40px 30px}.lm img{width:150px;height:150px;padding:5px}.lm h1{font-size:38px;letter-spacing:7px}.lm small{font-size:12px;letter-spacing:4px}.lm p{font-size:14px;margin-top:14px}.lf{padding:38px 40px 24px;display:flex;flex-direction:column;justify-content:center}}
+/* HP dimiringkan */
+@media(max-height:480px) and (min-width:600px){#login{padding:10px}.lbox{max-width:760px;display:grid;grid-template-columns:1fr 1.3fr}.lm{flex-direction:column;justify-content:center;text-align:center;padding:16px}.lf{padding:12px 20px}}
 /* shell */
 header{background:var(--utama);color:#fff;display:flex;align-items:center;gap:10px;padding:8px 14px;position:sticky;top:0;z-index:5}
 header img.k{height:36px;border-radius:50%;background:#fff}header img.i{height:34px}
@@ -55,10 +62,10 @@ main{max-width:1180px;margin:0 auto;padding:16px}
 .hbg{display:none;background:transparent;border:0;color:#fff;font-size:24px;cursor:pointer;padding:0 6px;line-height:1}
 #navbd{display:none}
 .hero{border-radius:14px;overflow:hidden;background:#EDE6E8;aspect-ratio:16/9;max-height:260px;width:100%;margin-bottom:14px;position:relative}
-.hero img,.hero iframe{width:100%;height:100%;border:0;object-fit:cover;display:block}
+.hero img,.hero iframe{width:100%;height:100%;border:0;object-fit:contain;display:block}
 .hero .jd{position:absolute;left:0;right:0;bottom:0;background:linear-gradient(transparent,rgba(42,26,31,.78));color:#fff;padding:18px 14px 10px;font-weight:600;font-size:13px;text-align:left}
 .hero.bes{max-height:300px}
-@media(max-width:820px){.hbg{display:block}nav{position:fixed;left:0;top:52px;height:calc(100vh - 52px);height:calc(100dvh - 52px);transform:translateX(-105%);transition:transform .25s;box-shadow:6px 0 24px rgba(0,0,0,.18)}nav.buka{transform:none}#navbd.buka{display:block;position:fixed;inset:52px 0 0 0;background:rgba(42,26,31,.35);z-index:5}main{padding:12px}}
+@media(max-width:820px){.hbg{display:block}header .jdl small{display:none!important}header img.i{display:none}nav{position:fixed;left:0;top:52px;height:calc(100vh - 52px);height:calc(100dvh - 52px);transform:translateX(-105%);transition:transform .25s;box-shadow:6px 0 24px rgba(0,0,0,.18)}nav.buka{transform:none}#navbd.buka{display:block;position:fixed;inset:52px 0 0 0;background:rgba(42,26,31,.35);z-index:5}main{padding:12px}}
 .stat{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-bottom:14px}
 .stat div{background:#fff;border:1px solid var(--garis);border-left:5px solid var(--aksen);border-radius:12px;padding:12px}.stat b{font-size:26px;color:var(--utama);display:block}.stat span{font-size:12px;color:var(--abu)}
 table{width:100%;border-collapse:collapse;background:#fff}th{background:#F1E7EA;color:var(--utama);text-align:left;font-size:12px}td,th{padding:8px 10px;border-bottom:1px solid var(--garis);vertical-align:top}
@@ -118,7 +125,7 @@ table{width:100%;border-collapse:collapse;background:#fff}th{background:#F1E7EA;
 #hFoto{width:36px;height:36px;cursor:pointer;border:2px solid #E9CF94;font-size:15px}#hFoto img,.foto img{width:100%;height:100%;object-fit:cover}.foto{width:132px;height:132px;font-size:52px;margin:0 auto 12px;border:4px solid var(--aksen)}
 .ttd{height:72px;display:flex;align-items:center;justify-content:center}.ttd img{max-height:98px;max-width:220px;margin:-13px 0}
 .pv{height:130px;border:1.5px dashed var(--garis);border-radius:12px;display:flex;align-items:center;justify-content:center;background:#FAFAF8 center/cover;color:var(--abu);font-size:12px;margin-bottom:8px;overflow:hidden}.pv img{max-height:110px;max-width:92%}
-#siap{background:#FBF3E2;border:1px solid #E9CF94;border-radius:14px;padding:12px;margin-bottom:16px;text-align:left}
+#siap{margin-bottom:14px;text-align:left}
 #siap .ls{display:flex;gap:8px}#siap .ls .btn{flex:1;padding:11px 8px;font-size:13px;line-height:1.25}#siap .ok{flex:1;display:flex;align-items:center;justify-content:center;gap:4px;background:#DDF1E6;color:var(--ok);border-radius:10px;font-weight:600;font-size:12.5px;padding:8px;text-align:center}
 #siap .cp{background:none;border:0;color:var(--bahaya);font-weight:600;font-size:12.5px;padding:8px 4px 0;cursor:pointer;text-decoration:underline}#siap p{margin:0 0 8px;font-size:12.5px}#siap ol{margin:8px 0 0 18px;padding:0;font-size:13px;line-height:1.6}
 #siap2{background:#FBF3E2;border:1px solid #E9CF94;border-radius:12px;padding:10px 12px;margin:14px 16px 0;align-items:center;gap:10px;flex-wrap:wrap}#siap2 span{flex:1 1 180px;font-size:13px;font-weight:600}
@@ -136,19 +143,22 @@ table{width:100%;border-collapse:collapse;background:#fff}th{background:#F1E7EA;
 <div id="splash"><div id="splashSvg"></div><small>Ketuk untuk melewati</small></div>
 <div id="login">
  <div class="lbox">
-  <div id="siap" style="display:none"></div>
-  <div id="depan" class="hero" style="display:none"></div>
-  <div class="logos"><img id="lgInhu"><img id="lgKec"></div>
-  <img id="lgIkon" style="height:72px;border-radius:16px;cursor:pointer" title="Putar animasi" onclick="mulaiSplash(ASET.inhu)">
-  <h1>ARSILA</h1><small>ARSIP SUNGAI LALA</small>
-  <p class="muted" style="margin:6px 0 0">Arsip Digital dan Disposisi<br>Kantor Camat Sungai Lala, Kab. Indragiri Hulu</p>
-  <form onsubmit="return masuk(event)">
-   <label>Username</label><input id="lu" autocomplete="username" autocapitalize="none" required>
-   <label>Token</label><input id="lt" type="password" autocomplete="current-password" required>
-   <button class="btn" style="width:100%;margin-top:16px" id="lbtn">Masuk</button>
-  </form>
-  <p class="muted" style="margin-top:14px">Akun dan token diberikan oleh Admin (TU) Sub Bagian Umum.</p>
-  <div class="ft" style="padding:10px 0 0">&copy; 2027 Tim Inovasi Kecamatan Sungai Lala<br>Versi <span class="ver"></span></div>
+  <div class="lm">
+   <img id="lgKec" alt="Logo Kecamatan Sungai Lala" style="cursor:pointer" onclick="mulaiSplash(ASET.inhu)">
+   <div><h1>ARSILA</h1><small>ARSIP SUNGAI LALA</small>
+   <p>Arsip Digital dan Disposisi<br>Kantor Camat Sungai Lala</p></div>
+  </div>
+  <div class="lf">
+   <div id="siap" style="display:none"></div>
+   <form onsubmit="return masuk(event)">
+    <label>Username</label><input id="lu" autocomplete="username" autocapitalize="none" required>
+    <label>Token</label><input id="lt" type="password" autocomplete="current-password" required>
+    <button class="btn" id="lbtn">Masuk</button>
+   </form>
+   <p class="muted lk">Akun dan token diberikan oleh TU (Sub Bagian Umum).</p>
+   <div class="ft">&copy; 2027 Tim Inovasi Kecamatan Sungai Lala &middot; Versi <span class="ver"></span></div>
+   <div id="siapB"></div>
+  </div>
  </div>
 </div>
 <div id="app" style="display:none">
@@ -164,7 +174,7 @@ table{width:100%;border-collapse:collapse;background:#fff}th{background:#F1E7EA;
 
 <script>
 /* ===== util ===== */
-var VERSI='1.5.4',SERVER_MIN='1.5.4';
+var VERSI='1.5.7',SERVER_MIN='1.5.4';
 var S={sid:null,user:null,units:[],set:{},tab:'beranda'};
 try{S.sid=sessionStorage.getItem('arsila_sid')}catch(e){}
 function $(i){return document.getElementById(i)}
@@ -197,6 +207,7 @@ function call(aksi,p){p=p||{};
 function prefetch(){['daftarSuratMasuk','kotakDisposisi','daftarSuratKeluar','daftarEkspedisi'].forEach(function(a,i){var s0=S.sid;setTimeout(function(){if(S.sid&&S.sid===s0)call(a,{}).catch(function(){})},400*i)})}
 function aman(fn){return function(){var a=arguments;Promise.resolve().then(function(){return fn.apply(null,a)}).catch(function(e){toast(e.message,true)})}}
 function modal(h){$('modalIsi').innerHTML=h;$('modal').style.display='flex'}
+function modalTerbuka(){return $('modal').style.display==='flex'}
 function tutup(){$('modal').style.display='none'}
 function tutup2(){$('modal2').style.display='none'}
 function tgl(s){if(!s)return '';var p=String(s).slice(0,10).split('-');return p.length===3?p[2]+'/'+p[1]+'/'+p[0]:s}
@@ -228,7 +239,7 @@ function pasangLatar(){var d=S.depan||{},dalam=!!S.user&&!!S.sid,id=dalam?d.lata
 function pasangFoto(){var i=(S.user&&S.user.nama||'?').trim().charAt(0).toUpperCase(),t=S.foto?'<img alt="" src="'+S.foto+'">':esc(i);$('hFoto').innerHTML=t;if($('pfFoto'))$('pfFoto').innerHTML=t}
 function tglPanjang(s){var p=String(s||'').split('-');return p.length===3?(+p[2])+' '+['Januari','Februari','Maret','April','Mei','Juni','Juli','Agustus','September','Oktober','November','Desember'][p[1]-1]+' '+p[0]:''}
 document.addEventListener('DOMContentLoaded',function(){
- ['lgInhu','hInhu'].forEach(function(i){$(i).src=ASET.inhu});['lgKec','hKec'].forEach(function(i){$(i).src=ASET.kec});$('lgIkon').src=ASET.ikon;
+ $('hInhu').src=ASET.inhu;['lgKec','hKec'].forEach(function(i){$(i).src=ASET.kec});
  
  var f=document.createElement('link');f.rel='stylesheet';f.href='https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap';document.head.appendChild(f);
  $('modal').addEventListener('click',function(e){if(e.target===$('modal'))tutup()});
@@ -249,7 +260,7 @@ function bangunNav(){var m=[['beranda','🏠','Beranda'],['masuk','📥','Surat 
  function a(x){return '<a data-t="'+x[0]+'" onclick="pindah(\''+x[0]+'\')"><i>'+x[1]+'</i><span>'+x[2]+'</span>'+(bd[x[0]]?'<span class="bdg" id="'+bd[x[0]]+'" style="display:none"></span>':'')+'</a>'}
  var h=m.map(a).join('');
  if(adalah('Admin'))h+='<div class="gr">MENU TU</div>'+[['token','🔑','Token'],['latar','🖼️','Foto Latar'],['admin','⚙️','Pengaturan']].map(a).join('');
- h+='<button type="button" class="lo" onclick="logOut()">⏻ Log Out</button>';
+ h+='<button type="button" class="lo" onclick="logOut()"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" style="vertical-align:-2px;margin-right:7px"><path d="M12 3v9M6.3 6.8a8 8 0 1 0 11.4 0"/></svg>Log Out</button>';
  $('nav').innerHTML=h}
 function logOut(){if(confirm('Keluar dari ARSILA?'))keluar()}
 /* tampilan (GitHub) dan server (Apps Script) dipasang terpisah: ingatkan bila server tertinggal */
@@ -421,10 +432,10 @@ function vTutup(){$('viewer').style.display='none';$('viewer').innerHTML=''}
  document.addEventListener('mouseup',function(){d=null;var v=$('viewer');if(v)v.classList.remove('drag')})})();
 /* ===== beranda ===== */
 V.beranda=function(){var p=S.pre?Promise.resolve(S.pre):call('beranda');S.pre=null;return p.then(function(b){
- lencana('bdgD',(b.menunggu||0)+(b.dikembalikan||0));lencana('bdgE',b.menungguEkspedisi||0);
+ lencana('bdgD',jmlDisp(b));lencana('bdgE',b.menungguEkspedisi||0);
  var h=(S.depan&&S.depan.id?'<div class="hero bes">'+depanHtml(S.depan)+'</div>':'')+'<div class="stat"><div><b>'+b.suratMasuk+'</b><span>Surat masuk '+b.tahun+'</span></div><div><b>'+b.suratKeluar+'</b><span>Surat keluar '+b.tahun+'</span></div>';
  if(b.belumDiajukan)h+='<div style="border-left-color:var(--bahaya)"><b>'+b.belumDiajukan+'</b><span>Surat masuk belum diajukan</span></div>';
- if(luas())h+='<div><b>'+b.belumDisposisi+'</b><span>'+(adalah('Camat','Sekcam')?'Menunggu arahan disposisi Anda':'Diajukan, menunggu disposisi')+'</span></div>';
+ if(luas())h+='<div'+(umum()&&!adalah('Admin')?'':' style="cursor:pointer" onclick="pindah(\'disposisi\')"')+'><b>'+b.belumDisposisi+'</b><span>'+(adalah('Camat','Sekcam')?'Menunggu arahan disposisi Anda':'Diajukan, menunggu disposisi')+'</span></div>';
  h+='<div><b>'+b.menunggu+'</b><span>Disposisi menunggu respon</span></div>';
  if(b.dikembalikan)h+='<div style="border-left-color:var(--bahaya)"><b>'+b.dikembalikan+'</b><span>Ditolak, kembali ke Camat</span></div>';
  if(b.menungguEkspedisi)h+='<div style="border-left-color:var(--bahaya)"><b>'+b.menungguEkspedisi+'</b><span>Surat keluar menunggu ekspedisi</span></div>';
@@ -472,14 +483,19 @@ function formDisp(){var s=S.cur.surat;
  '<label>Dengan hormat harap</label>'+pilihanInstruksi('d_i',[])+
  '<label>Catatan</label><textarea id="d_cat" rows="2"></textarea><div style="text-align:right;margin-top:12px"><button class="btn alt" onclick="detailSM(\''+s.id+'\')">Batal</button> <button class="btn" id="dsv" onclick="kirimDisp()">Kirim disposisi</button></div>')}
 function cek(n){return Array.prototype.map.call(document.querySelectorAll('input[name="'+n+'"]:checked'),function(i){return i.value})}
-var kirimDisp=aman(function(){$('dsv').disabled=true;return call('buatDisposisi',{surat_id:S.cur.surat.id,sifat:$('d_sifat').value,kepada:cek('d_k'),instruksi:cek('d_i'),catatan:$('d_cat').value}).then(function(){toast('Disposisi terkirim.');detailSM(S.cur.surat.id)}).catch(function(e){$('dsv').disabled=false;throw e})});
+var kirimDisp=aman(function(){$('dsv').disabled=true;return call('buatDisposisi',{surat_id:S.cur.surat.id,sifat:$('d_sifat').value,kepada:cek('d_k'),instruksi:cek('d_i'),catatan:$('d_cat').value}).then(function(){toast('Disposisi terkirim.');if(S.tab==='disposisi'||S.tab==='masuk')pindah(S.tab);detailSM(S.cur.surat.id)}).catch(function(e){$('dsv').disabled=false;throw e})});
 function formAlih(id){modal('<h3>Alihkan disposisi</h3><label>Unit tujuan baru</label><select id="al_u">'+S.units.filter(function(u){return u.id!=='U0'}).map(function(u){return '<option value="'+u.id+'">'+esc(u.nama)+'</option>'}).join('')+'</select><label>Catatan</label><input id="al_c"><div style="text-align:right;margin-top:12px"><button class="btn alt" onclick="tutup()">Batal</button> <button class="btn" onclick="alih(\''+id+'\')">Alihkan</button></div>')}
 var alih=aman(function(id){return call('alihkanDisposisi',{id:id,unit:$('al_u').value,catatan:$('al_c').value}).then(function(){tutup();toast('Dialihkan.');pindah('disposisi')})});
-V.disposisi=function(){return call('kotakDisposisi',{}).then(function(rows){S.dp=rows;
+/* surat yang sudah diajukan dan menunggu arahan pimpinan */
+function kartuArahan(sm){var P=adalah('Camat','Sekcam');if(!sm.length)return P?'<div class="kartu"><b>✓ Tidak ada surat yang menunggu arahan Anda.</b></div>':'';
+ return '<div class="kartu" style="border-left:5px solid var(--aksen)"><h3 style="color:var(--utama)">📥 '+(P?'Mohon arahan untuk disposisi':'Menunggu disposisi pimpinan')+' ('+sm.length+')</h3>'+sm.map(function(s){return '<div style="border-top:1px solid var(--garis);padding:10px 0"><b>'+esc(s.perihal)+'</b>'+(s.sifat&&s.sifat!=='Biasa'?' <span class="tag t-Sangat">'+esc(s.sifat)+'</span>':'')+'<br><span class="muted">Dari '+esc(s.alamat_pengirim||'-')+(s.no_surat?' · '+esc(s.no_surat):'')+' · diterima '+tgl(s.tgl_terima)+(P?'':' · diajukan ke <b>'+esc(s.diajukan_ke||'Camat')+'</b>')+'</span><div class="tb" style="justify-content:flex-start;margin-top:8px">'+(P?tb('Disposisikan',"dispLangsung('"+s.id+"')",''):'')+(s.file_id?tb('Lihat surat',"bukaFile('sm','"+s.id+"')",'alt'):'')+tb('Rincian',"detailSM('"+s.id+"')",'alt')+'</div></div>'}).join('')+'</div>'}
+var dispLangsung=aman(function(id){return call('detailSuratMasuk',{id:id}).then(function(r){S.cur=r;formDisp()})});
+function jmlDisp(b){return (b.menunggu||0)+(b.dikembalikan||0)+(adalah('Camat','Sekcam')?b.belumDisposisi||0:0)}
+V.disposisi=function(){var perlu=adalah('Camat','Sekcam','Admin');return Promise.all([call('kotakDisposisi',{}),perlu?call('daftarSuratMasuk',{}):[]]).then(function(rr){var rows=rr[0],arah=rr[1].filter(function(s){return s.status==='Diajukan'});S.dp=rows;
  var pimp=adalah('Camat','Sekcam','Admin'),kembali=rows.filter(function(d){return d.status==='Ditolak'});
- var h='';rows.forEach(function(d,i){d._no=rows.length-i});
+ var h=perlu?kartuArahan(arah):'';rows.forEach(function(d,i){d._no=rows.length-i});
  if(pimp&&kembali.length)h+='<div class="kartu" style="border-left:5px solid var(--bahaya)"><h3 style="color:var(--bahaya)">Dikembalikan ke pimpinan ('+kembali.length+')</h3><p class="muted">Ditolak oleh unit. Alihkan ke unit lain, atau buat disposisi baru dari surat masuknya.</p>'+kembali.map(function(d){return '<div style="border-top:1px solid var(--garis);padding:8px 0"><b>'+esc(d.perihal)+'</b> <span class="muted">· '+esc(d.no_surat)+'</span><br>Ditolak oleh <b>'+esc(d.unitNama)+'</b> ('+tgl(d.tgl_respon)+'): <span style="color:var(--bahaya)">'+esc(d.alasan_tolak)+'</span><br><button class="btn kecil" onclick="formAlih(\''+d.id+'\')">Alihkan ke unit lain</button> <button class="btn kecil alt" onclick="detailSM(\''+d.surat_id+'\')">Lihat surat</button></div>'}).join('')+'</div>';
- halaman('disposisi',rows,'',h);var m=rows.filter(function(d){return d.status==='Menunggu'&&(adalah('Admin')||d.kepada_unit===S.user.unit)}).length+(pimp?kembali.length:0);lencana('bdgD',m)})};
+ halaman('disposisi',rows,'',h);var m=rows.filter(function(d){return d.status==='Menunggu'&&(adalah('Admin')||d.kepada_unit===S.user.unit)}).length+(pimp?kembali.length:0)+(adalah('Camat','Sekcam')?arah.length:0);lencana('bdgD',m)})};
 function pilihanInstruksi(n,isi){return ['Tanggapan dan saran','Proses lebih lanjut','Koordinasi / konfirmasikan'].map(function(x){return '<label class="cb"><input type="checkbox" name="'+n+'" value="'+x+'"'+(isi.indexOf(x)>-1?' checked':'')+'>'+x+'</label>'}).join('')}
 function formUbahD(id){var d=ambilDT('disposisi',id);if(!d)return;modal('<h3>Edit Disposisi</h3><p class="muted">'+esc(d.perihal)+(d.status==='Diterima'?'<br>Disposisi sudah diterima. Bila tujuan diganti, arsipnya ikut pindah ke bidang baru.':'')+'</p><div class="baris"><div><label>Tanggal</label><input type="date" id="ud_tgl" value="'+esc(d.tgl)+'"></div><div><label>Sifat</label><select id="ud_sifat">'+['Biasa','Segera','Sangat Segera','Rahasia'].map(function(x){return '<option'+(d.sifat===x?' selected':'')+'>'+x+'</option>'}).join('')+'</select></div></div><label>Diteruskan kepada</label><select id="ud_unit">'+S.units.filter(function(u){return u.id!=='U0'}).map(function(u){return '<option value="'+u.id+'"'+(u.id===d.kepada_unit?' selected':'')+'>'+esc(u.nama)+'</option>'}).join('')+'</select><label>Dengan hormat harap</label>'+pilihanInstruksi('ud_i',String(d.instruksi).split('; '))+'<label>Catatan</label><textarea id="ud_cat" rows="2">'+esc(d.catatan)+'</textarea><div style="text-align:right;margin-top:12px"><button class="btn alt" onclick="tutup()">Batal</button> <button class="btn" onclick="simpanUbahD(\''+id+'\')">Simpan</button></div>')}
 var simpanUbahD=aman(function(id){return call('ubahDisposisi',{id:id,data:{tgl:$('ud_tgl').value,sifat:$('ud_sifat').value,unit:$('ud_unit').value,instruksi:cek('ud_i'),catatan:$('ud_cat').value}}).then(function(){tutup();toast('Disposisi diperbarui.');pindah('disposisi')})});
@@ -569,14 +585,19 @@ function batas(pr,ms,t){return Promise.race([pr,new Promise(function(_,no){setTi
 function ambilFid(){return batas(navigator.serviceWorker.ready,15000,'Aplikasi belum siap. Muat ulang halaman, lalu coba lagi.').then(function(sw){return siapFB().then(function(f){
  return batas(new Promise(function(ok,no){var lepas=f.M.onRegistered(f.g,function(fid){ok(fid);setTimeout(function(){lepas()},0)});f.M.register(f.g,{vapidKey:FB.vapid,serviceWorkerRegistration:sw}).catch(function(e){no(new Error('Pendaftaran notifikasi gagal: '+(e&&e.message||e)))})}),30000,'Pendaftaran notifikasi terlalu lama. Coba lagi.')})})}
 function daftarkanAlat(){return ambilFid().then(function(fid){return call('daftarPerangkat',{fid:fid,nama:namaAlat()}).then(function(){try{localStorage.setItem('arsila_push',JSON.stringify({fid:fid,u:S.user.username}))}catch(e){}})})}
+/* izin sudah pernah ditolak: browser tidak akan bertanya lagi, jadi pandu ke setelan yang benar */
+function caraIzin(){var a=/Android/.test(navigator.userAgent),l=function(x){return '<ol style="margin:6px 0 14px 18px;padding:0;line-height:1.7">'+x.map(function(y){return '<li>'+y+'</li>'}).join('')+'</ol>'};
+ modal('<h3>Buka izin notifikasi ARSILA</h3><p class="muted">Izin ARSILA terpisah dari izin Chrome, jadi harus dibuka sendiri.</p>'+(iOS()?l(['Buka <b>Pengaturan</b> iPhone → <b>Notifikasi</b>.','Pilih <b>ARSILA</b>, lalu nyalakan <b>Izinkan Notifikasi</b>.']):a||terpasang()&&!/Windows|Macintosh/.test(navigator.userAgent)?'<b>1. Izin aplikasi ARSILA</b>'+l(['Tekan lama ikon ARSILA di layar utama → <b>Info aplikasi</b> (ⓘ).','Pilih <b>Notifikasi</b>, lalu nyalakan.'])+'<b>2. Bila belum bisa, izin situs di Chrome</b>'+l(['Buka <b>Chrome</b> → <b>⋮</b> → <b>Setelan</b> → <b>Setelan situs</b> → <b>Notifikasi</b>.','Cari <b>kecsungailala.github.io</b> di daftar Diblokir, tekan, lalu pilih <b>Izinkan</b>.']):l(['Klik ikon di kiri alamat situs.','Ubah <b>Notifikasi</b> menjadi <b>Izinkan</b>, lalu muat ulang halaman.']))+'<p class="muted">Setelah itu tutup ARSILA, buka lagi, lalu tekan Aktifkan.</p><div style="text-align:right"><button class="btn" onclick="tutup()">Mengerti</button></div>')}
 var aktifkanPush=aman(function(){var b=$('pushBtn');if(b)b.disabled=true;
- return Promise.resolve(Notification.requestPermission()).then(function(p){if(p!=='granted')throw new Error('Izin notifikasi ditolak. Buka setelan situs di browser, lalu izinkan Notifikasi.');toast('Mendaftarkan perangkat…');return daftarkanAlat()}).then(function(){toast('Notifikasi aktif di perangkat ini.');pindah('notif')}).catch(function(e){if($('pushBtn'))$('pushBtn').disabled=false;throw e})});
+ return Promise.resolve(Notification.requestPermission()).then(function(p){if(p!=='granted'){caraIzin();throw new Error('Notifikasi masih diblokir di HP ini.')};toast('Mendaftarkan perangkat…');return daftarkanAlat()}).then(function(){toast('Notifikasi aktif di perangkat ini.');pindah('notif')}).catch(function(e){if($('pushBtn'))$('pushBtn').disabled=false;throw e})});
 var matikanPush=aman(function(fid){var l=pushLokal(),ini=l&&l.fid===fid;return call('hapusPerangkat',{fid:fid}).then(function(){if(ini){try{localStorage.removeItem('arsila_push')}catch(e){}siapFB().then(function(f){return f.M.unregister(f.g)}).catch(function(){})}toast('Notifikasi dimatikan.');pindah('notif')})});
 var tesPush=aman(function(t){toast(t?'Tutup ARSILA sekarang. Notifikasi berbunyi sekitar 10 detik lagi.':'Mengirim…');return call('tesPush',{tunda:t?1:0}).then(function(){if(!t)toast('Terkirim. Tunggu bunyinya.')})});
 /* perbarui pendaftaran tiap kali masuk, karena ID perangkat bisa berganti */
 function segarkanPush(){if(pushOn()&&bisaPush())daftarkanAlat().catch(function(){})}
-if('serviceWorker' in navigator)navigator.serviceWorker.addEventListener('message',function(e){var d=e.data||{};if(!S.sid||!S.user)return;if(d.arsila==='push'){CC={};cekBaru()}else if(d.arsila==='buka'&&V[d.tab])pindah(d.tab)});
-function tujuanAwal(){var t=(/^#([a-z]+)$/.exec(location.hash)||[])[1];if(t)try{history.replaceState(null,'',location.pathname+location.search)}catch(e){}return t&&V[t]&&!/^(token|admin|latar)$/.test(t)?t:'beranda'}
+if('serviceWorker' in navigator)navigator.serviceWorker.addEventListener('message',function(e){var d=e.data||{};if(!S.sid||!S.user)return;if(d.arsila==='push'){CC={};cekBaru()}else if(d.arsila==='buka'&&V[d.tab])pindah(tabUntuk(d.tab))});
+function tujuanAwal(){var t=(/^#([a-z]+)$/.exec(location.hash)||[])[1];if(t)try{history.replaceState(null,'',location.pathname+location.search)}catch(e){}return t&&V[t]&&!/^(token|admin|latar)$/.test(t)?tabUntuk(t):'beranda'}
+/* pimpinan menindaklanjuti surat dari menu Disposisi */
+function tabUntuk(t){return t==='masuk'&&adalah('Camat','Sekcam')?'disposisi':t}
 /* ===== tombol Instal + Aktifkan notifikasi di atas halaman login ===== */
 var IP=null,caraInstal=false;
 window.addEventListener('beforeinstallprompt',function(e){e.preventDefault();IP=e;gambarSiap()});
@@ -587,13 +608,12 @@ function langkahInstal(){var a=navigator.userAgent;if(iOS())return /CriOS|FxiOS|
  return ['Buka alamat ini di <b>Chrome</b>.','Tekan menu <b>⋮</b> di kanan atas.','Pilih <b>Instal aplikasi</b> atau <b>Tambahkan ke layar utama</b>.']}
 function gambarSiap(){var e=$('siap');if(!e)return;if(!window.ARSILA_API){e.style.display='none';return}
  var ps=sudahPasang(),iz=window.Notification&&Notification.permission,nt=iz==='granted'&&(mauPush()||pushLokal()),bisaN=bisaPush()&&!(iOS()&&!terpasang());
- if(baruCopot){e.innerHTML='<p><b>✓ Notifikasi di perangkat ini sudah dimatikan.</b> Sekarang hapus ikonnya:</p><ol style="margin-top:0">'+langkahCopot().map(function(x){return '<li>'+x+'</li>'}).join('')+'</ol><button type="button" class="btn kecil alt" style="margin-top:8px" onclick="baruCopot=false;gambarSiap()">Tutup</button>';e.style.display='block';return}
- var cp=ps||pushLokal()||mauPush()?'<div style="text-align:center"><button type="button" class="cp" onclick="copot()">🗑 Uninstal dari perangkat ini</button></div>':'';
- if(ps&&(nt||!bisaN)){e.innerHTML='<div class="ls"><div class="ok">✓ Terpasang</div>'+(nt?'<div class="ok">✓ Notifikasi diizinkan</div>':'')+'</div>'+cp;e.style.display='block';return}
- e.innerHTML='<p><b>Siapkan HP dulu</b>, supaya ARSILA jadi aplikasi dan berbunyi saat ada surat.</p><div class="ls">'+(ps?'<div class="ok">✓ Terpasang</div>':'<button type="button" class="btn" onclick="instal()">📲 Instal aplikasi</button>')+
-  (nt?'<div class="ok">✓ Notifikasi diizinkan</div>':bisaN?'<button type="button" class="btn emas" onclick="izinAwal()">🔔 Aktifkan notifikasi</button>':'')+'</div>'+
+ if(baruCopot){if($('siapB'))$('siapB').innerHTML='';e.innerHTML='<p><b>✓ Notifikasi di perangkat ini sudah dimatikan.</b> Sekarang hapus ikonnya:</p><ol style="margin-top:0">'+langkahCopot().map(function(x){return '<li>'+x+'</li>'}).join('')+'</ol><button type="button" class="btn kecil alt" style="margin-top:8px" onclick="baruCopot=false;gambarSiap()">Tutup</button>';e.style.display='block';return}
+ if($('siapB'))$('siapB').innerHTML=ps||pushLokal()||mauPush()?'<button type="button" class="cp" onclick="copot()">Uninstal dari perangkat ini</button>':'';
+ if(ps&&(nt||!bisaN)){e.style.display='none';return}
+ e.innerHTML='<div class="ls">'+(ps?'':'<button type="button" class="btn" onclick="instal()">📲 Instal aplikasi</button>')+(nt?'<div class="ok">✓ Notifikasi diizinkan</div>':bisaN?'<button type="button" class="btn emas" onclick="izinAwal()">🔔 Aktifkan notifikasi</button>':'')+'</div>'+
   (caraInstal&&!ps?'<ol>'+langkahInstal().map(function(x){return '<li>'+x+'</li>'}).join('')+'</ol>':'')+
-  (iz==='denied'&&bisaN?'<p style="margin:8px 0 0;color:var(--bahaya)">Notifikasi diblokir. Tekan ikon di kiri alamat situs → Izin → Notifikasi → Izinkan.</p>':nt&&!ps?'<p class="muted" style="margin:8px 0 0">Masuk dengan akun Anda, notifikasi langsung menyala.</p>':'')+cp;
+  (iz==='denied'&&bisaN?'<p style="margin:8px 0 0;color:var(--bahaya)">Notifikasi diblokir di perangkat ini. Tekan tombol di atas untuk cara membukanya.</p>':'');
  e.style.display='block'}
 var baruCopot=false;
 function langkahCopot(){if(iOS())return ['Tekan lama ikon ARSILA di layar utama.','Pilih <b>Hapus App</b> atau <b>Hapus Bookmark</b>.'];if(/Android/.test(navigator.userAgent))return ['Tutup ARSILA, lalu tekan lama ikonnya di layar utama.','Pilih <b>Uninstal</b> atau <b>Hapus</b>.'];return ['Buka ARSILA dari ikonnya di laptop.','Tekan menu <b>⋮</b> di kanan atas jendela.','Pilih <b>Uninstal ARSILA</b>.']}
@@ -604,7 +624,7 @@ var copot=aman(function(){if(!confirm('Matikan notifikasi dan lepas ARSILA dari 
   ['arsila_push','arsila_mau','arsila_pasang'].forEach(function(k){try{localStorage.removeItem(k)}catch(e){}});baruCopot=true;toast('Notifikasi dimatikan di perangkat ini.');gambarSiap()})});
 var instal=aman(function(){if(!IP){caraInstal=!caraInstal;gambarSiap();return}var x=IP;return Promise.resolve(x.prompt()).then(function(){return x.userChoice}).then(function(r){IP=null;if(r&&r.outcome==='accepted'){try{localStorage.setItem('arsila_pasang','1')}catch(e){}}gambarSiap()})});
 /* izin diminta sebelum masuk; perangkat didaftarkan ke akun begitu pengguna masuk */
-var izinAwal=aman(function(){return Promise.resolve(Notification.requestPermission()).then(function(p){if(p==='granted'){mauPush(1);toast('Notifikasi diizinkan. Silakan masuk dengan akun Anda.')}gambarSiap();if(p!=='granted')throw new Error('Notifikasi belum diizinkan.')})});
+var izinAwal=aman(function(){return Promise.resolve(Notification.requestPermission()).then(function(p){if(p==='granted'){mauPush(1);toast('Notifikasi diizinkan. Silakan masuk dengan akun Anda.')}gambarSiap();if(p!=='granted'){caraIzin();throw new Error('Notifikasi masih diblokir di HP ini.')}})});
 function sambungPush(){var e=$('siap2');e.style.display='none';if(!S.user||!S.set.push_aktif||!bisaPush()||(iOS()&&!terpasang()))return;if(pushOn()){mauPush(0);return segarkanPush()}
  var l=pushLokal();if(mauPush()&&Notification.permission==='granted'&&!(l&&l.u!==S.user.username))return daftarkanAlat().then(function(){mauPush(0);toast('Notifikasi aktif di perangkat ini.');if(S.tab==='notif')pindah('notif')}).catch(function(x){toast(x.message,true);tawarPush()});
  tawarPush()}
@@ -626,10 +646,10 @@ var pasangKunci=aman(function(i){var f=i.files[0];i.value='';if(!f)return;if(f.s
 var hapusKunci=aman(function(){if(!confirm('Hapus kunci Firebase? Notifikasi HP semua pengguna akan berhenti.'))return;return call('simpanKunciPush',{hapus:1}).then(function(s){S.set=s;pindah('admin');toast('Kunci dihapus.')})});
 function mulaiPantau(){clearInterval(NT);NB=null;NT=setInterval(cekBaru,40000);setTimeout(cekBaru,2500)}
 function cekBaru(){if(!S.sid)return;callRaw('beranda',{}).then(function(b){
- var n={d:b.menunggu||0,k:b.dikembalikan||0,u:b.belumDisposisi||0,e:b.menungguEkspedisi||0};
+ var m0=0,n={d:b.menunggu||0,k:b.dikembalikan||0,u:b.belumDisposisi||0,e:b.menungguEkspedisi||0};
  if(NB){var m=[];if(n.u>NB.u&&adalah('Camat','Sekcam'))m.push('Mohon arahan untuk disposisi'+(n.u-NB.u>1?' ('+(n.u-NB.u)+' surat)':''));if(n.d>NB.d)m.push((n.d-NB.d>1?(n.d-NB.d)+' surat':'Satu surat')+' masuk disposisi dari '+(b.menungguDari||'Camat'));if(n.k>NB.k)m.push('Disposisi ditolak, mohon dialihkan');if(n.e>NB.e)m.push('Surat keluar menunggu ekspedisi');
-  if(m.length){CC={};if(!pushOn()&&(!bunyiOn()||!notifBrowser('ARSILA',m.join('\n'))))bunyi();toast(m.join(' · '))}}
- NB=n;lencana('bdgD',n.d+n.k);lencana('bdgE',n.e)}).catch(function(){})}
+  if(m.length){CC={};m0=1;if(!pushOn()&&(!bunyiOn()||!notifBrowser('ARSILA',m.join('\n'))))bunyi();toast(m.join(' · '))}}
+ if(m0&&/^(beranda|disposisi|masuk)$/.test(S.tab)&&!modalTerbuka())pindah(S.tab);NB=n;lencana('bdgD',jmlDisp(b));lencana('bdgE',n.e)}).catch(function(){})}
 V.notif=function(){return call('statusNotif').then(function(s){
  var h='<div class="bar"><h2>Notifikasi</h2></div>'+kartuPush(s);
  h+='<div class="kartu"><h3 style="color:var(--utama)">🔔 Bunyi di dalam aplikasi</h3><p class="muted">Selama ARSILA terbuka (juga di tab latar belakang), aplikasi mengecek tiap 40 detik lalu berbunyi bila ada surat masuk untuk didisposisi, disposisi baru untuk unit Anda, atau disposisi yang ditolak.</p><label style="display:flex;gap:8px;align-items:center;font-weight:600"><input type="checkbox" style="width:auto" '+(bunyiOn()?'checked':'')+' onchange="setBunyi(this.checked)"> Bunyi aktif di perangkat ini</label><div style="margin-top:10px"><button class="btn kecil" onclick="tesBunyi()">Tes bunyi</button>'+(s.push_aktif?'':' <button class="btn kecil alt" onclick="izinNotif()">Izinkan notifikasi browser</button>')+'</div></div>';
@@ -673,7 +693,7 @@ var simpanTtd=aman(function(k){var d=S['ttdBaru_'+k];$('ts_'+k).disabled=true;re
 var hapusTtd=aman(function(k){if(!confirm('Hapus tanda tangan ini? Lembar disposisi berikutnya tampil tanpa tanda tangan.'))return;return call('hapusTtd',{untuk:k}).then(function(){S.ttd[k]='';tampilTtd(k);toast('Tanda tangan dihapus.')})});
 var simpanIzin=aman(function(){return call('simpanPengaturan',{data:{input_sm:cek('ism').filter(function(x){return x!=='U6'})}}).then(function(s){S.set=s;toast('Izin input surat masuk tersimpan.')})});
 /* ===== foto latar (TU) ===== */
-V.latar=function(){var d0=S.depan||{};var h='<div class="bar"><h2>Foto Latar</h2></div><div class="kartu"><h3 style="color:var(--utama)">Foto Latar Belakang</h3><p class="muted">Pilih foto mendatar yang terang dan tajam, misalnya kantor camat. Foto ini <b>ditampilkan untuk umum</b>, jangan memakai foto dokumen.</p><div class="baris">'+[['luar','Tampilan luar (halaman masuk)'],['dalam','Di dalam aplikasi']].map(function(x){var id=d0['latar_'+x[0]];return '<div style="min-width:230px"><label>'+x[1]+'</label><div class="pv"'+(id?' style="background-image:url(&quot;'+urlFoto(id)+'&quot;)"></div>':'>Belum ada foto</div>')+'<input type="file" id="lt_'+x[0]+'" accept="image/*" style="display:none" onchange="simpanLatar(\''+x[0]+'\',this)"><button class="btn kecil" onclick="$(\'lt_'+x[0]+'\').click()">'+(id?'Ganti foto':'Pilih foto')+'</button> '+(id?'<button class="btn kecil bahaya" onclick="hapusLatar(\''+x[0]+'\')">Hapus</button>':'')+'</div>'}).join('')+'</div></div>'+'<div class="kartu"><h3 style="color:var(--utama)">Tampilan Halaman Depan</h3><p class="muted">Gambar atau video yang tampil di halaman login dan Beranda. Maksimal 9 MB (video singkat MP4 lebih aman). Berkas ini <b>ditampilkan untuk umum</b>, jangan unggah dokumen rahasia.</p>'+(d0.id?'<div class="hero bes" style="max-width:520px">'+depanHtml(d0)+'</div>':'<p class="muted">Belum ada media. Tampilan memakai logo saja.</p>')+'<div class="baris"><div><label>Pilih gambar / video</label><input type="file" id="dp_file" accept="image/*,video/mp4,video/webm"></div><div><label>Teks di atas media (opsional)</label><input id="dp_judul" value="'+esc(d0.judul||'')+'" placeholder="mis. Selamat datang di ARSILA"></div></div><div style="margin-top:10px"><button class="btn" id="dp_sv" onclick="simpanDepan()">⬆ Unggah &amp; tampilkan</button> '+(d0.id?'<button class="btn bahaya" onclick="hapusDepan()">Hapus media</button>':'')+'</div></div>';$('main').innerHTML=h};
+V.latar=function(){var d0=S.depan||{};var h='<div class="bar"><h2>Foto Latar</h2></div><div class="kartu"><h3 style="color:var(--utama)">Foto Latar Belakang</h3><p class="muted">Pilih foto mendatar yang terang dan tajam, misalnya kantor camat. Foto ini <b>ditampilkan untuk umum</b>, jangan memakai foto dokumen.</p><div class="baris">'+[['luar','Tampilan luar (halaman masuk)'],['dalam','Di dalam aplikasi']].map(function(x){var id=d0['latar_'+x[0]];return '<div style="min-width:230px"><label>'+x[1]+'</label><div class="pv"'+(id?' style="background-image:url(&quot;'+urlFoto(id)+'&quot;)"></div>':'>Belum ada foto</div>')+'<input type="file" id="lt_'+x[0]+'" accept="image/*" style="display:none" onchange="simpanLatar(\''+x[0]+'\',this)"><button class="btn kecil" onclick="$(\'lt_'+x[0]+'\').click()">'+(id?'Ganti foto':'Pilih foto')+'</button> '+(id?'<button class="btn kecil bahaya" onclick="hapusLatar(\''+x[0]+'\')">Hapus</button>':'')+'</div>'}).join('')+'</div></div>'+'<div class="kartu"><h3 style="color:var(--utama)">Gambar Beranda</h3><p class="muted">Gambar atau video yang tampil di Beranda setelah masuk. Maksimal 9 MB (video singkat MP4 lebih aman). Berkas ini <b>ditampilkan untuk umum</b>, jangan unggah dokumen rahasia.</p>'+(d0.id?'<div class="hero bes" style="max-width:520px">'+depanHtml(d0)+'</div>':'<p class="muted">Belum ada media. Tampilan memakai logo saja.</p>')+'<div class="baris"><div><label>Pilih gambar / video</label><input type="file" id="dp_file" accept="image/*,video/mp4,video/webm"></div><div><label>Teks di atas media (opsional)</label><input id="dp_judul" value="'+esc(d0.judul||'')+'" placeholder="mis. Selamat datang di ARSILA"></div></div><div style="margin-top:10px"><button class="btn" id="dp_sv" onclick="simpanDepan()">⬆ Unggah &amp; tampilkan</button> '+(d0.id?'<button class="btn bahaya" onclick="hapusDepan()">Hapus media</button>':'')+'</div></div>';$('main').innerHTML=h};
 function latarBaru(r){CC={};S.depan=r;try{localStorage.setItem('arsila_depan',JSON.stringify(r))}catch(e){}pasangLatar();pindah('latar')}
 var simpanLatar=aman(function(k,i){var f=i.files[0];if(!f)return;toast('Mengunggah foto…');return kecilkan(f,1920,false,.8).then(function(d){return call('simpanLatar',{tempat:k,file:berkasDari(d,'latar-'+k+'.jpg')})}).then(function(r){latarBaru(r);toast('Foto latar diperbarui.')})});
 var hapusLatar=aman(function(k){if(!confirm('Hapus foto latar ini?'))return;return call('hapusLatar',{tempat:k}).then(function(r){latarBaru(r);toast('Foto latar dihapus.')})});
