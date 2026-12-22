@@ -39,7 +39,11 @@ header img.k{height:36px;border-radius:50%;background:#fff}header img.i{height:3
 header .jdl{flex:1;line-height:1.1}header .jdl b{letter-spacing:2px}header .jdl small{display:block;font-size:10px;color:#E9CF94;letter-spacing:1.5px}
 header .usr{font-size:11px;text-align:right}header .usr a{color:#E9CF94;cursor:pointer}
 .shell{display:flex;align-items:flex-start}
-nav{width:232px;flex:none;background:#fff;border-right:1px solid var(--garis);position:sticky;top:52px;height:calc(100vh - 52px);overflow-y:auto;padding:12px 10px;z-index:6}
+nav{width:232px;flex:none;background:#fff;border-right:1px solid var(--garis);position:sticky;top:52px;height:calc(100vh - 52px);height:calc(100dvh - 52px);overflow-y:auto;padding:12px 10px;z-index:6;display:flex;flex-direction:column}
+nav>*{flex:none}
+nav .lo{margin-top:auto;position:sticky;bottom:0;box-shadow:0 0 0 12px #fff;border:0;border-radius:10px;padding:12px;background:#C0281F;color:#fff;font:inherit;font-weight:700;font-size:14px;cursor:pointer}nav .lo:hover{background:#A31F17}
+nav .gr+a{margin-top:0}nav a:last-of-type{margin-bottom:14px}
+#srvlama{background:#FDE8E6;border:1px solid #E5A19B;color:#7A1A14;border-radius:12px;padding:10px 12px;margin:14px 16px 0;font-size:13px;line-height:1.5}
 nav .gr{font-size:10px;letter-spacing:1.5px;color:var(--aksen);font-weight:700;margin:10px 8px 4px}
 nav a{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:10px;cursor:pointer;font-weight:600;color:var(--abu);font-size:13.5px;margin-bottom:3px}
 nav a:hover{background:#F6EEF0}
@@ -54,7 +58,7 @@ main{max-width:1180px;margin:0 auto;padding:16px}
 .hero img,.hero iframe{width:100%;height:100%;border:0;object-fit:cover;display:block}
 .hero .jd{position:absolute;left:0;right:0;bottom:0;background:linear-gradient(transparent,rgba(42,26,31,.78));color:#fff;padding:18px 14px 10px;font-weight:600;font-size:13px;text-align:left}
 .hero.bes{max-height:300px}
-@media(max-width:820px){.hbg{display:block}nav{position:fixed;left:0;top:52px;height:calc(100vh - 52px);transform:translateX(-105%);transition:transform .25s;box-shadow:6px 0 24px rgba(0,0,0,.18)}nav.buka{transform:none}#navbd.buka{display:block;position:fixed;inset:52px 0 0 0;background:rgba(42,26,31,.35);z-index:5}main{padding:12px}}
+@media(max-width:820px){.hbg{display:block}nav{position:fixed;left:0;top:52px;height:calc(100vh - 52px);height:calc(100dvh - 52px);transform:translateX(-105%);transition:transform .25s;box-shadow:6px 0 24px rgba(0,0,0,.18)}nav.buka{transform:none}#navbd.buka{display:block;position:fixed;inset:52px 0 0 0;background:rgba(42,26,31,.35);z-index:5}main{padding:12px}}
 .stat{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-bottom:14px}
 .stat div{background:#fff;border:1px solid var(--garis);border-left:5px solid var(--aksen);border-radius:12px;padding:12px}.stat b{font-size:26px;color:var(--utama);display:block}.stat span{font-size:12px;color:var(--abu)}
 table{width:100%;border-collapse:collapse;background:#fff}th{background:#F1E7EA;color:var(--utama);text-align:left;font-size:12px}td,th{padding:8px 10px;border-bottom:1px solid var(--garis);vertical-align:top}
@@ -148,8 +152,8 @@ table{width:100%;border-collapse:collapse;background:#fff}th{background:#F1E7EA;
  </div>
 </div>
 <div id="app" style="display:none">
- <header><button class="hbg" onclick="menu()" aria-label="Menu">☰</button><img class="k" id="hKec"><div class="jdl"><b>ARSILA</b><small>ARSIP SUNGAI LALA</small></div><img class="i" id="hInhu"><div id="hFoto" onclick="pindah('profil')" title="Profil saya"></div><div class="usr"><span id="hNama"></span><br><a onclick="keluar()">Keluar</a></div></header>
- <div class="shell"><nav id="nav"></nav><div id="navbd" onclick="menu()"></div><div class="isi"><div id="siap2" style="display:none"></div><main id="main"></main>
+ <header><button class="hbg" onclick="menu()" aria-label="Menu">☰</button><img class="k" id="hKec"><div class="jdl"><b>ARSILA</b><small>ARSIP SUNGAI LALA</small></div><img class="i" id="hInhu"><div id="hFoto" onclick="pindah('profil')" title="Profil saya"></div><div class="usr"><span id="hNama"></span></div></header>
+ <div class="shell"><nav id="nav"></nav><div id="navbd" onclick="menu()"></div><div class="isi"><div id="srvlama" style="display:none"></div><div id="siap2" style="display:none"></div><main id="main"></main>
  <div class="ft">&copy; 2027 Tim Inovasi Kecamatan Sungai Lala &middot; Versi <span class="ver"></span></div></div></div>
 </div>
 <div id="modal"><div class="isi" id="modalIsi"></div></div>
@@ -160,7 +164,7 @@ table{width:100%;border-collapse:collapse;background:#fff}th{background:#F1E7EA;
 
 <script>
 /* ===== util ===== */
-var VERSI='1.5.3';
+var VERSI='1.5.4',SERVER_MIN='1.5.4';
 var S={sid:null,user:null,units:[],set:{},tab:'beranda'};
 try{S.sid=sessionStorage.getItem('arsila_sid')}catch(e){}
 function $(i){return document.getElementById(i)}
@@ -237,15 +241,20 @@ document.addEventListener('DOMContentLoaded',function(){
 
 /* ===== login ===== */
 function masuk(e){e.preventDefault();$('lbtn').disabled=true;$('lbtn').textContent='Memeriksa…';
- call('login',{username:$('lu').value,token:$('lt').value}).then(function(r){S.sid=r.sid;try{sessionStorage.setItem('arsila_sid',r.sid)}catch(x){}S.pre=r.beranda||null;mulai(r.saya?{user:r.user,units:r.saya.units,pengaturan:r.saya.pengaturan}:null)}).catch(function(er){toast(er.message,true)}).then(function(){$('lbtn').disabled=false;$('lbtn').textContent='Masuk'});return false}
+ call('login',{username:$('lu').value,token:$('lt').value}).then(function(r){S.sid=r.sid;try{sessionStorage.setItem('arsila_sid',r.sid)}catch(x){}S.pre=r.beranda||null;mulai(r.saya?{versi:r.saya.versi,user:r.user,units:r.saya.units,pengaturan:r.saya.pengaturan}:null)}).catch(function(er){toast(er.message,true)}).then(function(){$('lbtn').disabled=false;$('lbtn').textContent='Masuk'});return false}
 function keluar(habis){CC={};clearInterval(NT);if(S.sid&&!habis)call('logout').catch(function(){});S.sid=null;S.user=null;pasangLatar();$('siap2').style.display='none';gambarSiap();try{sessionStorage.removeItem('arsila_sid')}catch(e){}$('app').style.display='none';$('login').style.display='flex';$('lt').value='';if(habis)toast('Sesi berakhir, silakan masuk lagi.',true)}
-function mulai(r0){var s0=S.sid;(r0?Promise.resolve(r0):call('saya')).then(function(r){S.user=r.user;S.units=r.units;S.set=r.pengaturan;$('login').style.display='none';$('app').style.display='block';$('hNama').textContent=r.user.nama+' · '+r.user.role;S.foto='';FL={};bangunNav();pasangFoto();pasangLatar();pindah(tujuanAwal());setTimeout(sambungPush,1200);setTimeout(prefetch,300);call('fotoSaya').then(function(f){S.foto=f.data;pasangFoto()}).catch(function(){});mulaiPantau()}).catch(function(e){if(S.sid===s0)keluar(true)})}
+function mulai(r0){var s0=S.sid;(r0?Promise.resolve(r0):call('saya')).then(function(r){S.user=r.user;S.units=r.units;S.set=r.pengaturan;$('login').style.display='none';$('app').style.display='block';$('hNama').textContent=r.user.nama+' · '+r.user.role;S.foto='';FL={};bangunNav();cekServer(r.versi);pasangFoto();pasangLatar();pindah(tujuanAwal());setTimeout(sambungPush,1200);setTimeout(prefetch,300);call('fotoSaya').then(function(f){S.foto=f.data;pasangFoto()}).catch(function(){});mulaiPantau()}).catch(function(e){if(S.sid===s0)keluar(true)})}
 function bangunNav(){var m=[['beranda','🏠','Beranda'],['masuk','📥','Surat Masuk'],['disposisi','📌','Disposisi'],['keluar','📤','Surat Keluar'],['ekspedisi','🚚','Ekspedisi'],['arsip','🗂️','Daftar Isi Berkas'],['berkas','📚','Daftar Berkas Arsip'],['notif','🔔','Notifikasi'],['profil','👤','Profil Saya']];
  var bd={disposisi:'bdgD',ekspedisi:'bdgE'};
  function a(x){return '<a data-t="'+x[0]+'" onclick="pindah(\''+x[0]+'\')"><i>'+x[1]+'</i><span>'+x[2]+'</span>'+(bd[x[0]]?'<span class="bdg" id="'+bd[x[0]]+'" style="display:none"></span>':'')+'</a>'}
  var h=m.map(a).join('');
  if(adalah('Admin'))h+='<div class="gr">MENU TU</div>'+[['token','🔑','Token'],['latar','🖼️','Foto Latar'],['admin','⚙️','Pengaturan']].map(a).join('');
+ h+='<button type="button" class="lo" onclick="logOut()">⏻ Log Out</button>';
  $('nav').innerHTML=h}
+function logOut(){if(confirm('Keluar dari ARSILA?'))keluar()}
+/* tampilan (GitHub) dan server (Apps Script) dipasang terpisah: ingatkan bila server tertinggal */
+function versiKurang(a,b){a=String(a||'0').split('.');b=b.split('.');for(var i=0;i<3;i++){var x=(+a[i]||0)-(+b[i]||0);if(x)return x<0}return false}
+function cekServer(v){var e=$('srvlama');if(!versiKurang(v,SERVER_MIN)){e.style.display='none';return}e.innerHTML='<b>Server masih versi '+esc(v||'lama')+', tampilan sudah '+VERSI+'.</b> '+(adalah('Admin')?'Ganti isi Kode.gs di Apps Script, lalu Deploy → Kelola deployment → pensil → <b>Versi baru</b> → Deploy.':'Beri tahu TU agar server diperbarui.');e.style.display='block'}
 function menu(){$('nav').classList.toggle('buka');$('navbd').classList.toggle('buka')}
 function pindah(t){S.tab=t;$('nav').classList.remove('buka');$('navbd').classList.remove('buka');Array.prototype.forEach.call(document.querySelectorAll('#nav a'),function(a){a.className=a.getAttribute('data-t')===t?'on':''});
  $('main').innerHTML='<p class="kosong">Memuat…</p>';aman(V[t])()}
