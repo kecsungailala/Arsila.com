@@ -78,7 +78,11 @@ table{width:100%;border-collapse:collapse;background:#fff}th{background:#F1E7EA;
 #modal{position:fixed;inset:0;background:rgba(42,26,31,.5);display:none;align-items:flex-start;justify-content:center;padding:20px 10px;overflow:auto;z-index:20}
 #modal .isi{background:#fff;border-radius:16px;max-width:640px;width:100%;padding:18px}
 #modal h3{color:var(--utama);margin-bottom:6px}
-#toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:var(--teks);color:#fff;padding:10px 18px;border-radius:999px;z-index:60;display:none;max-width:90%}
+#toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:var(--teks);color:#fff;padding:10px 18px;border-radius:999px;z-index:60;display:none;max-width:90%;width:max-content;box-sizing:border-box;border-radius:18px}
+#antre{position:fixed;right:14px;bottom:14px;z-index:15;display:none;border:0;border-radius:999px;padding:11px 16px;background:var(--utama);color:#fff;font:inherit;font-weight:700;font-size:13px;box-shadow:0 6px 20px rgba(42,26,31,.28);cursor:pointer}#antre.gagal{background:#B3261E}#antre.beres{background:#1F6B45}#antre.luring{background:#6B5A1E}
+.tgs div{display:flex;align-items:center;gap:14px;border:1px solid var(--garis);border-radius:12px;padding:12px 14px;margin-top:8px}.tgs b{font-size:26px;color:var(--utama);min-width:34px;text-align:center}.tgs span{font-weight:600}
+#luring{background:#FBF3E2;border:1px solid #E9CF94;color:#5C4310;border-radius:12px;padding:10px 12px;margin:14px 16px 0;font-size:13px;line-height:1.5}
+.at{border:1px solid var(--garis);border-radius:12px;padding:10px 12px;margin-bottom:8px;background:#fff}.at b{display:block;overflow-wrap:anywhere}.at small{color:var(--abu);display:block;margin:2px 0}.at .ps{color:#B3261E}.at .tb{margin-top:6px;justify-content:flex-start}
 .klas{max-height:220px;overflow:auto;border:1px solid var(--garis);border-radius:10px;margin-top:6px}.klas div{padding:7px 10px;border-bottom:1px solid var(--garis);cursor:pointer;font-size:13px}.klas div:hover{background:#F1E7EA}.klas b{color:var(--utama)}
 .cb{display:flex;gap:8px;align-items:center;margin:6px 0;font-weight:400;color:var(--teks);font-size:14px}.cb input{width:auto}
 .muted{color:var(--abu);font-size:12px}.kosong{text-align:center;color:var(--abu);padding:28px}
@@ -165,18 +169,19 @@ table{width:100%;border-collapse:collapse;background:#fff}th{background:#F1E7EA;
 </div>
 <div id="app" style="display:none">
  <header><button class="hbg" onclick="menu()" aria-label="Menu">☰</button><img class="k" id="hKec"><div class="jdl"><b>ARSILA</b><small>ARSIP SUNGAI LALA</small></div><img class="i" id="hInhu"><div id="hFoto" onclick="pindah('profil')" title="Profil saya"></div><div class="usr"><span id="hNama"></span></div></header>
- <div class="shell"><nav id="nav"></nav><div id="navbd" onclick="menu()"></div><div class="isi"><div id="srvlama" style="display:none"></div><div id="siap2" style="display:none"></div><main id="main"></main>
+ <div class="shell"><nav id="nav"></nav><div id="navbd" onclick="menu()"></div><div class="isi"><div id="luring" style="display:none"></div><div id="srvlama" style="display:none"></div><div id="siap2" style="display:none"></div><main id="main"></main>
  <div class="ft">&copy; 2027 Tim Inovasi Kecamatan Sungai Lala &middot; Versi <span class="ver"></span></div></div></div>
 </div>
 <div id="modal"><div class="isi" id="modalIsi"></div></div>
 <div id="modal2" style="position:fixed;inset:0;background:rgba(42,26,31,.55);display:none;align-items:flex-start;justify-content:center;padding:30px 10px;overflow:auto;z-index:25"><div class="isi" id="modal2Isi" style="background:#fff;border-radius:16px;max-width:560px;width:100%;padding:18px"></div></div>
+<button type="button" id="antre" onclick="bukaAntre()"></button>
 <div id="toast"></div>
 <div id="viewer"></div>
 <div id="cetak"></div>
 
 <script>
 /* ===== util ===== */
-var VERSI='1.5.8',SERVER_MIN='1.5.8';
+var VERSI='1.6.1',SERVER_MIN='1.6.0';
 var S={sid:null,user:null,units:[],set:{},tab:'beranda'};
 try{S.sid=sessionStorage.getItem('arsila_sid')}catch(e){}
 function $(i){return document.getElementById(i)}
@@ -199,6 +204,7 @@ function callRaw(aksi,p){
 var BACA={halamanDepan:1,beranda:1,saya:1,daftarSuratMasuk:1,kotakDisposisi:1,daftarSuratKeluar:1,daftarEkspedisi:1,daftarArsip:1,riwayat:1,daftarJenis:1,daftarToken:1,fotoSaya:1};
 var CC={};
 function call(aksi,p){p=p||{};
+ if(S.luring&&aksi!=='halamanDepan')return Promise.reject(galatJar('Sedang offline. Menu ini perlu internet.'));
  if(BACA[aksi]){var k=aksi+'|'+JSON.stringify(p),c=CC[k];
   if(c&&c.pr)return c.pr;
   var pr=callRaw(aksi,p);CC[k]={pr:pr,t:Date.now()};
@@ -252,11 +258,91 @@ document.addEventListener('DOMContentLoaded',function(){
  try{if(!sessionStorage.getItem('arsila_splash')){sessionStorage.setItem('arsila_splash','1');mulaiSplash(ASET.inhu)}}catch(e){mulaiSplash(ASET.inhu)}
 });
 
+/* ===== antrean kirim: surat baru disimpan dulu di perangkat, lalu dikirim di latar belakang ===== */
+function galatJar(m){var e=new Error(m);e.jaringan=true;return e}
+function putus(e){return !!(e&&(e.jaringan||/NetworkError|Failed to fetch|Tidak bisa terhubung/i.test(e.message||'')))}
+var DBP=null;
+function db(){return DBP||(DBP=new Promise(function(ok,no){if(!window.indexedDB)return no(new Error('x'));var q=indexedDB.open('arsila',1);q.onupgradeneeded=function(){q.result.createObjectStore('antre',{keyPath:'id'});q.result.createObjectStore('akun',{keyPath:'username'})};q.onsuccess=function(){q.result.onversionchange=function(){q.result.close();DBP=null};ok(q.result)};q.onerror=function(){DBP=null;no(q.error)};q.onblocked=function(){DBP=null;no(new Error('x'))}}))}
+function dbT(toko,tulis,fn){return db().then(function(d){return new Promise(function(ok,no){var t=d.transaction(toko,tulis?'readwrite':'readonly'),q=fn(t.objectStore(toko));t.oncomplete=function(){ok(q&&q.result)};t.onerror=t.onabort=function(){no(t.error||new Error('Penyimpanan perangkat penuh.'))}})})}
+function idBaru(){var a=new Uint8Array(8);crypto.getRandomValues(a);return Array.prototype.map.call(a,function(b){return ('0'+b.toString(16)).slice(-2)}).join('')}
+var AQ=[],AJ=false,AT=0,AD=0,AB=null; /* daftar, sedang jalan, timer, jeda, id yang sedang dikirim */
+function antreMilik(){var u=S.user&&S.user.username;return dbT('antre',0,function(t){return t.getAll()}).then(function(a){return a.filter(function(x){return x.username===u}).sort(function(x,y){return x.dibuat-y.dibuat})}).catch(function(){return []})}
+function muatAntre(){return antreMilik().then(function(a){var lama=Date.now()-2*864e5;a=a.filter(function(x){if(x.status==='selesai'&&x.dibuat<lama){dbT('antre',1,function(t){t.delete(x.id)}).catch(function(){});return false}return true});AQ=a;gambarAntre()})}
+function sisa(){return AQ.filter(function(x){return x.status==='tunggu'}).length}
+function gagalAntre(){return AQ.filter(function(x){return x.status==='gagal'}).length}
+function gambarAntre(){var e=$('antre'),n=sisa(),g=gagalAntre(),s=AQ.filter(function(x){return x.status==='selesai'}).length;
+ if(!S.user||!(n||g||s)){e.style.display='none'}else{var off=S.luring||navigator.onLine===false||AD;
+  e.className=g?'gagal':n?(off?'luring':''):'beres';e.textContent=g?'⚠ '+g+' surat gagal dikirim'+(n?' · '+n+' menunggu':''):n?(off?'📴 '+n+' surat menunggu internet':'⏳ Mengirim '+n+' surat…'):'✓ '+s+' surat terkirim';e.style.display='block'}
+ if($('antreIsi'))$('antreIsi').innerHTML=isiAntre();if($('antreL'))$('antreL').innerHTML=isiAntre()}
+function isiAntre(){if(!AQ.length)return '<p class="kosong">Tidak ada kiriman.</p>';return AQ.slice().reverse().map(function(x){var st=x.status==='selesai'?'✓ Terkirim':x.status==='gagal'?'⚠ Gagal':x.id===AB?'⏳ Sedang dikirim…':'🕓 Menunggu giliran';
+ return '<div class="at"><b>'+esc(x.data.perihal)+'</b><small>'+(x.jenis==='sm'?'Surat masuk'+(x.data.alamat_pengirim?' dari '+esc(x.data.alamat_pengirim):''):'Surat keluar'+(x.nomor?' · Nomor <strong>'+esc(x.nomor)+'</strong>':''))+'</small><small'+(x.status==='gagal'?' class="ps"':'')+'>'+st+(x.pesan?': '+esc(x.pesan):'')+'</small><div class="tb">'+
+ (x.status==='gagal'?tb('Coba lagi',"ulangAntre('"+x.id+"')",'')+tb('Perbaiki',"perbaikiAntre('"+x.id+"')",'alt'):'')+(x.status!=='selesai'&&x.id!==AB?tb('Batalkan',"batalAntre('"+x.id+"')",'bahaya'):'')+(x.status==='selesai'&&!S.luring?(x.jenis==='sk'?tb('Isi ekspedisi',"isiEksSurat('"+x.id+"')",'emas'):tb('Buka',"detailSM('"+x.id+"')",'alt')):'')+'</div></div>'}).join('')}
+function bukaAntre(){modal('<h3>Pengiriman surat</h3><p class="muted">Surat dikirim satu per satu selama ARSILA terbuka. Bila aplikasi ditutup, sisanya dilanjutkan saat Anda masuk lagi di perangkat ini.</p><div id="antreIsi">'+isiAntre()+'</div><div style="text-align:right;margin-top:12px">'+(AQ.some(function(x){return x.status==='selesai'})?'<button class="btn alt" onclick="bersihAntre()">Bersihkan yang terkirim</button> ':'')+'<button class="btn" onclick="tutup()">Tutup</button></div>');$('modal').scrollTop=0}
+var bersihAntre=aman(function(){return Promise.all(AQ.filter(function(x){return x.status==='selesai'}).map(function(x){return dbT('antre',1,function(t){t.delete(x.id)})})).then(function(){tutup();return muatAntre()})});
+var ulangAntre=aman(function(id){return ubahAntre(id,{status:'tunggu',pesan:'',coba:0}).then(function(){AD=0;kirimAntre()})});
+var batalAntre=aman(function(id){if(id===AB)throw new Error('Surat ini sedang dikirim.');if(!confirm('Batalkan surat ini? Isian dan berkasnya dihapus dari perangkat.'))return;if(id===AB)throw new Error('Surat ini sedang dikirim.');return dbT('antre',1,function(t){t.delete(id)}).then(muatAntre)});
+function ubahAntre(id,o){return dbT('antre',1,function(t){var q=t.get(id);q.onsuccess=function(){if(q.result)t.put(Object.assign(q.result,o))};return q}).then(muatAntre)}
+var perbaikiAntre=aman(function(id){return dbT('antre',0,function(t){return t.get(id)}).then(function(x){if(!x)return;S.pbk=x;var r=Object.assign({},x.data);if(x.jenis==='sm')_formSM(r,x.ke);else _formSK(r,true);
+ var m=$(x.jenis==='sm'?'f_file':'k_file');if(x.file&&m)m.insertAdjacentHTML('afterend','<p class="muted">Berkas sebelumnya: <b>'+esc(x.file.nama)+'</b> (tetap dipakai bila tidak diganti)</p>')})});
+/* simpan ke antrean; bila penyimpanan perangkat tidak ada, kembalikan false supaya dikirim langsung */
+function masukAntre(jenis,data,file,ke){var b=S.pbk;S.pbk=null;var x={id:b?b.id:idBaru(),username:S.user.username,jenis:jenis,data:data,file:file||(b&&b.file)||null,ke:ke||'',dibuat:b?b.dibuat:Date.now(),status:'tunggu',pesan:'',coba:0};
+ return dbT('antre',1,function(t){t.put(x)}).then(function(){try{if(navigator.storage&&navigator.storage.persist)navigator.storage.persist().catch(function(){})}catch(e){}return muatAntre()}).then(function(){AD=0;kirimAntre();return true},function(e){S.pbk=b;if(S.luring)throw new Error('Perangkat ini tidak bisa menyimpan surat saat offline'+(e&&e.name==='QuotaExceededError'?' karena memorinya penuh':'')+'.');return false})}
+function jadwalAntre(ms){clearTimeout(AT);AT=setTimeout(kirimAntre,ms)}
+function kirimAntre(){clearTimeout(AT);if(AJ||!S.sid||!S.user||S.luring)return gambarAntre();
+ AJ=true;var s0=S.sid,un=S.user.username,x;
+ var kerja=function(){return dbT('antre',0,function(t){return t.getAll()}).then(function(a){x=a.filter(function(y){return y.username===un&&y.status==='tunggu'}).sort(function(p,q){return p.dibuat-q.dibuat})[0];if(!x||S.sid!==s0){x=null;return}
+  AB=x.id;return muatAntre().then(function(){if(S.sid!==s0)throw galatJar('x');return batas(call(x.jenis==='sm'?'simpanSuratMasuk':'simpanSuratKeluar',{data:x.data,file:x.file,idk:x.id,ajukan_ke:x.ke}),240000,'Tidak bisa terhubung ke server.')}).then(function(r){AB=null;AD=0;
+   var o={status:'selesai',file:null,pesan:r.peringatan?'tersimpan, tetapi belum diajukan. '+r.peringatan:r.diajukan?'diajukan ke '+r.diajukan:''};if(x.jenis==='sk')o.nomor=r.nomor;
+   return ubahAntre(x.id,o).then(function(){S.adaBaru=1;kabarAntre(x,r)})})})};
+ var jalan=navigator.locks?navigator.locks.request('arsila-kirim',{ifAvailable:true},function(l){if(!l){x={lain:1};return}return kerja()}):kerja();
+ Promise.resolve(jalan).then(function(){AJ=false;if(x&&x.lain)return jadwalAntre(8000);if(x)return kirimAntre();habisAntre()},function(e){AJ=false;AB=null;
+  if(!x||!x.id)return gambarAntre();if(S.sid!==s0)return gambarAntre();
+  if(putus(e)||(/SERVER_SIBUK|Lock|Service|Layanan|Exception: .*(timed|try again)/i.test(e.message)&&(x.coba||0)<6)){AD=Math.min(60000,(AD||7500)*2);return ubahAntre(x.id,{coba:(x.coba||0)+1}).then(function(){jadwalAntre(AD)})}
+  if(/Sesi habis/i.test(e.message))return gambarAntre();
+  return ubahAntre(x.id,{status:'gagal',pesan:e.message}).then(function(){beritahu('⚠ Surat gagal dikirim',x.data.perihal+': '+e.message,true);kirimAntre()})}).catch(function(){AJ=false})}
+function kabarAntre(x,r){var n=sisa(),t=x.jenis==='sk'?'Surat keluar tersimpan. Nomor: '+r.nomor:'Surat masuk terkirim'+(r.diajukan?' dan diajukan ke '+r.diajukan:'')+(x.data.sifat==='Rahasia'?'':': '+x.data.perihal);
+ if(r.peringatan)t+='. Belum diajukan: '+r.peringatan;beritahu(n?'✓ Terkirim, sisa '+n+' surat':'✓ Semua surat sudah terkirim',t,!!r.peringatan,n>0)}
+/* di dalam aplikasi: pesan di layar + bunyi; aplikasi tidak sedang dilihat: notifikasi perangkat */
+function beritahu(judul,isi,salah,diam){toast(judul+' · '+isi,salah);
+ if(document.hidden){if(window.Notification&&Notification.permission==='granted'&&navigator.serviceWorker)navigator.serviceWorker.ready.then(function(g){return g.showNotification(judul,{body:isi,icon:'ikon/icon-192.png',badge:'ikon/badge-96.png',tag:'arsila-kirim',renotify:!diam,silent:!!diam,data:{tab:'masuk'}})}).catch(function(){})}
+ else if(!diam&&bunyiOn())try{bunyi()}catch(e){}}
+function habisAntre(){muatAntre().then(function(){if(S.adaBaru&&!sisa()){S.adaBaru=0;if(/^(beranda|masuk|keluar|ekspedisi)$/.test(S.tab)&&!modalTerbuka()&&!Object.keys(PL[S.tab]||{}).length)pindah(S.tab)}})}
+window.addEventListener('online',function(){AD=0;if(S.luring)sambungUlang();else kirimAntre()});
+window.addEventListener('offline',function(){gambarAntre()});
+document.addEventListener('visibilitychange',function(){if(!document.hidden){if(S.luring)sambungUlang();else kirimAntre()}});
+
+/* ===== masuk tanpa internet: data akun disimpan terkunci (AES) dengan token, token sendiri tidak pernah disimpan ===== */
+var HARI_LURING=14;
+function kunciAkun(token,garam){var s=crypto.subtle;return s.importKey('raw',new TextEncoder().encode(token),'PBKDF2',false,['deriveKey']).then(function(b){return s.deriveKey({name:'PBKDF2',hash:'SHA-256',salt:garam,iterations:250000},b,{name:'AES-GCM',length:256},false,['encrypt','decrypt'])})}
+function bisaInput(){return bolehInputSM()||adalah('Admin','Kasi','Staf')}
+function simpanAkun(un,token){if(!window.ARSILA_API||!(window.crypto&&crypto.subtle)||!bisaInput())return;var s0=S.sid;
+ return Promise.all([muatRiwayat(),muatJenis()]).then(function(){if(S.sid!==s0)return;var g=crypto.getRandomValues(new Uint8Array(16)),iv=crypto.getRandomValues(new Uint8Array(12)),d=new TextEncoder().encode(JSON.stringify({user:S.user,units:S.units,pengaturan:S.set,jenis:S.jenis||[],rw:S.rw}));
+ return kunciAkun(token,g).then(function(k){return crypto.subtle.encrypt({name:'AES-GCM',iv:iv},k,d)}).then(function(c){return dbT('akun',1,function(t){t.put({username:un,garam:g,iv:iv,isi:c,waktu:Date.now(),salah:0})})})}).catch(function(){})}
+function masukLuring(un,token){return dbT('akun',0,function(t){return t.get(un)}).catch(function(){return null}).then(function(a){
+ if(!a)throw new Error('Tidak ada internet. Akun ini harus pernah masuk secara online di perangkat ini dulu (v1.6 ke atas).');
+ if(Date.now()-a.waktu>HARI_LURING*864e5)throw new Error('Sudah lebih dari '+HARI_LURING+' hari tidak online. Sambungkan internet untuk masuk.');
+ return kunciAkun(token,a.garam).then(function(k){return crypto.subtle.decrypt({name:'AES-GCM',iv:a.iv},k,a.isi)}).then(function(d){a.salah=0;return dbT('akun',1,function(t){t.put(a)}).then(function(){return JSON.parse(new TextDecoder().decode(d))})},function(){a.salah=(a.salah||0)+1;return dbT('akun',1,function(t){if(a.salah>=10)t.delete(un);else t.put(a)}).then(function(){throw new Error(a.salah>=10?'Terlalu banyak salah. Masuk offline ditutup, sambungkan internet.':'Username atau token salah.')})})})}
+function mulaiLuring(d,un,token){S.luring=true;S.sid=null;S.kred={username:un,token:token};S.user=d.user;S.units=d.units;S.set=d.pengaturan;S.jenis=d.jenis;S.rw=d.rw;S.foto='';FL={};CC={};$('login').style.display='none';$('app').style.display='block';$('hNama').textContent=S.user.nama+' · '+S.user.role;bangunNav();pasangFoto();pasangLatar();spandukLuring();muatAntre();pindah('masuk');clearInterval(S.tSambung);S.tSambung=setInterval(sambungUlang,30000);toast('Masuk tanpa internet. Surat yang dicatat akan dikirim otomatis saat online.')}
+function spandukLuring(){var e=$('luring');e.innerHTML='<b>📴 Mode offline.</b> Anda tetap bisa mencatat surat. Surat dikirim otomatis begitu internet kembali.';e.style.display=S.luring?'block':'none'}
+function sambungUlang(){if(!S.luring||!S.kred||S.nyambung)return;S.nyambung=true;var kr=S.kred;batas(callRaw('login',kr),45000,'Tidak bisa terhubung ke server.').then(function(r){if(S.kred!==kr)return;akhiriLuring();terimaLogin(r,kr);toast('Internet tersambung lagi. Surat yang menunggu sedang dikirim.')},function(e){if(S.kred!==kr||putus(e))return;akhiriLuring();keluar(true);toast(/salah/.test(e.message)?'Token akun ini sudah diganti atau akun dinonaktifkan. Masuk lagi; surat yang belum terkirim tetap tersimpan.':e.message,true)}).then(function(){S.nyambung=false})}
+/* begitu masuk: bunyi + daftar surat yang menunggu tindakan akun ini */
+function tugasAkun(b){var t=[];if(adalah('Camat','Sekcam')&&b.belumDisposisi)t.push([b.belumDisposisi,'surat masuk perlu didisposisi']);
+ if(adalah('Kasi','Admin')&&b.menunggu)t.push([b.menunggu,'disposisi perlu diterima']);
+ if(adalah('Camat','Sekcam','Admin')&&b.dikembalikan)t.push([b.dikembalikan,'disposisi ditolak, perlu dialihkan']);return t}
+function kabarLogin(b0){var s0=S.sid;return (b0?Promise.resolve(b0):call('beranda')).then(function(b){if(S.sid!==s0||!S.user)return;var t=tugasAkun(b);if(!t.length)return;
+ bunyi();setTimeout(function(){if(S.sid===s0)bunyi()},1300);var n=t.reduce(function(a,x){return a+x[0]},0);
+ if(modalTerbuka())return toast('🔔 '+t.map(function(x){return x[0]+' '+x[1]}).join(' · '));
+ modal('<h3>🔔 Ada '+n+' surat menunggu Anda</h3><div class="tgs">'+t.map(function(x){return '<div><b>'+x[0]+'</b><span>'+x[1]+'</span></div>'}).join('')+'</div><div style="display:flex;gap:8px;justify-content:flex-end;margin-top:14px"><button class="btn alt" onclick="tutup()">Nanti</button><button class="btn" onclick="tutup();pindah(\'disposisi\')">Buka Disposisi</button></div>')}).catch(function(){})}
+function akhiriLuring(){S.luring=false;S.kred=null;clearInterval(S.tSambung);spandukLuring()}
+function terimaLogin(r,kr){S.sid=r.sid;try{sessionStorage.setItem('arsila_sid',r.sid)}catch(x){}S.pre=r.beranda||null;mulai(r.saya?{versi:r.saya.versi,user:r.user,units:r.saya.units,pengaturan:r.saya.pengaturan}:null).then(function(){setTimeout(function(){simpanAkun(kr.username,kr.token)},1500);kabarLogin(r.beranda)})}
+function halamanLuring(){var sm=bolehInputSM(),sk=adalah('Admin','Kasi','Staf');$('main').innerHTML='<div class="bar"><h2>Catat surat (offline)</h2></div><div class="tb" style="gap:8px;margin-bottom:14px">'+(sm?'<button class="btn" onclick="formSM()">+ Catat surat masuk</button>':'')+(sk?'<button class="btn'+(sm?' alt':'')+'" onclick="formSK()">+ Catat surat keluar</button>':'')+'</div><p class="muted">Daftar surat, disposisi, dan arsip baru bisa dibuka saat online. Nomor surat keluar otomatis diberikan server setelah terkirim.</p><h3 style="color:var(--utama)">Menunggu dikirim</h3><div id="antreL">'+isiAntre()+'</div>';return Promise.resolve()}
+
 /* ===== login ===== */
-function masuk(e){e.preventDefault();$('lbtn').disabled=true;$('lbtn').textContent='Memeriksa…';
- call('login',{username:$('lu').value,token:$('lt').value}).then(function(r){$('ltl').checked=false;$('lt').type='password';S.sid=r.sid;try{sessionStorage.setItem('arsila_sid',r.sid)}catch(x){}S.pre=r.beranda||null;mulai(r.saya?{versi:r.saya.versi,user:r.user,units:r.saya.units,pengaturan:r.saya.pengaturan}:null)}).catch(function(er){toast(er.message,true)}).then(function(){$('lbtn').disabled=false;$('lbtn').textContent='Masuk'});return false}
-function keluar(habis){CC={};clearInterval(NT);if(S.sid&&!habis)call('logout').catch(function(){});S.sid=null;S.user=null;pasangLatar();$('siap2').style.display='none';gambarSiap();try{sessionStorage.removeItem('arsila_sid')}catch(e){}$('app').style.display='none';$('login').style.display='flex';$('lt').value='';if(habis)toast('Sesi berakhir, silakan masuk lagi.',true)}
-function mulai(r0){var s0=S.sid;(r0?Promise.resolve(r0):call('saya')).then(function(r){S.user=r.user;S.units=r.units;S.set=r.pengaturan;$('login').style.display='none';$('app').style.display='block';$('hNama').textContent=r.user.nama+' · '+r.user.role;S.foto='';FL={};bangunNav();cekServer(r.versi);pasangFoto();pasangLatar();pindah(tujuanAwal());setTimeout(sambungPush,1200);setTimeout(prefetch,300);call('fotoSaya').then(function(f){S.foto=f.data;pasangFoto()}).catch(function(){});mulaiPantau()}).catch(function(e){if(S.sid===s0)keluar(true)})}
+function masuk(e){e.preventDefault();bukaAudio();/* bunyi hanya diizinkan browser bila dibuka saat tombol ditekan */$('lbtn').disabled=true;$('lbtn').textContent='Memeriksa…';
+ var kr={username:$('lu').value.trim().toLowerCase(),token:$('lt').value.trim()},rapi=function(){$('ltl').checked=false;$('lt').type='password'};
+ batas(call('login',kr),45000,'Tidak bisa terhubung ke server.').then(function(r){rapi();terimaLogin(r,kr)},function(er){if(!putus(er)||!window.ARSILA_API||!(window.crypto&&crypto.subtle))throw er;return masukLuring(kr.username,kr.token).then(function(d){rapi();mulaiLuring(d,kr.username,kr.token)})}).catch(function(er){toast(er.message,true)}).then(function(){$('lbtn').disabled=false;$('lbtn').textContent='Masuk'});return false}
+function keluar(habis){CC={};akhiriLuring();clearTimeout(AT);AD=0;AQ=[];S.pbk=null;S.jenis=null;S.rwAda=0;S.rw={kode:[],alamat_pengirim:[],alamat_penerima:[],perihal:[]};clearInterval(NT);if(S.sid&&!habis)call('logout').catch(function(){});S.sid=null;S.user=null;pasangLatar();$('siap2').style.display='none';gambarSiap();try{sessionStorage.removeItem('arsila_sid')}catch(e){}$('app').style.display='none';$('antre').style.display='none';tutup();$('login').style.display='flex';$('lt').value='';if(habis)toast('Sesi berakhir, silakan masuk lagi.',true)}
+function mulai(r0){var s0=S.sid;return (r0?Promise.resolve(r0):call('saya')).then(function(r){S.user=r.user;S.units=r.units;S.set=r.pengaturan;$('login').style.display='none';$('app').style.display='block';$('hNama').textContent=r.user.nama+' · '+r.user.role;S.foto='';FL={};bangunNav();cekServer(r.versi);pasangFoto();pasangLatar();pindah(tujuanAwal());setTimeout(sambungPush,1200);setTimeout(prefetch,300);call('fotoSaya').then(function(f){S.foto=f.data;pasangFoto()}).catch(function(){});mulaiPantau();muatAntre().then(kirimAntre)}).catch(function(e){if(S.sid===s0){keluar(true);if(putus(e))toast('Tidak ada internet. Masuk lagi dengan token untuk memakai mode offline.',true)}})}
 function bangunNav(){var m=[['beranda','🏠','Beranda'],['masuk','📥','Surat Masuk'],['disposisi','📌','Disposisi'],['keluar','📤','Surat Keluar'],['ekspedisi','🚚','Ekspedisi'],['arsip','🗂️','Daftar Isi Berkas'],['berkas','📚','Daftar Berkas Arsip'],['notif','🔔','Notifikasi'],['profil','👤','Profil Saya']];
  var bd={disposisi:'bdgD',ekspedisi:'bdgE'};
  function a(x){return '<a data-t="'+x[0]+'" onclick="pindah(\''+x[0]+'\')"><i>'+x[1]+'</i><span>'+x[2]+'</span>'+(bd[x[0]]?'<span class="bdg" id="'+bd[x[0]]+'" style="display:none"></span>':'')+'</a>'}
@@ -264,13 +350,13 @@ function bangunNav(){var m=[['beranda','🏠','Beranda'],['masuk','📥','Surat 
  if(adalah('Admin'))h+='<div class="gr">MENU TU</div>'+[['token','🔑','Token'],['latar','🖼️','Foto Latar'],['admin','⚙️','Pengaturan']].map(a).join('');
  h+='<button type="button" class="lo" onclick="logOut()"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" style="vertical-align:-2px;margin-right:7px"><path d="M12 3v9M6.3 6.8a8 8 0 1 0 11.4 0"/></svg>Log Out</button>';
  $('nav').innerHTML=h}
-function logOut(){if(confirm('Keluar dari ARSILA?'))keluar()}
+function logOut(){var n=sisa()+gagalAntre();if(confirm(n?'Masih ada '+n+' surat yang belum terkirim. Surat itu tetap tersimpan di perangkat ini dan dilanjutkan saat Anda masuk lagi. Keluar sekarang?':'Keluar dari ARSILA?'))keluar()}
 /* tampilan (GitHub) dan server (Apps Script) dipasang terpisah: ingatkan bila server tertinggal */
 function versiKurang(a,b){a=String(a||'0').split('.');b=b.split('.');for(var i=0;i<3;i++){var x=(+a[i]||0)-(+b[i]||0);if(x)return x<0}return false}
 function cekServer(v){var e=$('srvlama');if(!versiKurang(v,SERVER_MIN)){e.style.display='none';return}e.innerHTML='<b>Server masih versi '+esc(v||'lama')+', tampilan sudah '+VERSI+'.</b> '+(adalah('Admin')?'Ganti isi Kode.gs di Apps Script, lalu Deploy → Kelola deployment → pensil → <b>Versi baru</b> → Deploy.':'Beri tahu TU agar server diperbarui.');e.style.display='block'}
 function menu(){$('nav').classList.toggle('buka');$('navbd').classList.toggle('buka')}
 function pindah(t){S.tab=t;$('nav').classList.remove('buka');$('navbd').classList.remove('buka');Array.prototype.forEach.call(document.querySelectorAll('#nav a'),function(a){a.className=a.getAttribute('data-t')===t?'on':''});
- $('main').innerHTML='<p class="kosong">Memuat…</p>';aman(V[t])()}
+ if(S.luring)return halamanLuring();$('main').innerHTML='<p class="kosong">Memuat…</p>';aman(V[t])()}
 
 var V={};
 /* ===== media halaman depan (diunggah Admin) ===== */
@@ -450,13 +536,14 @@ V.masuk=function(){return call('daftarSuratMasuk',{}).then(function(rows){halama
 function bolehInputSM(){return umum()||(adalah('Kasi','Staf')&&(S.set.input_sm||[]).indexOf(S.user.unit)>-1)}
 function pilihKlas(idInput,idUraian){$('modal2Isi').innerHTML=('<h3 style="color:var(--utama)">Kode Klasifikasi Arsip</h3><input id="kq" placeholder="Ketik kode atau kata, mis. 400.10.2 atau desa" oninput="cariKlas(\''+idInput+'\',\''+idUraian+'\')"><div class="klas" id="kl"></div><div style="text-align:right;margin-top:10px"><button class="btn alt" onclick="tutup2()">Batal</button></div>');$('modal2').style.display='flex';$('kq').focus();cariKlas(idInput,idUraian)}
 S.rw={kode:[],alamat_pengirim:[],alamat_penerima:[],perihal:[]};
-function muatRiwayat(){return call('riwayat').then(function(r){S.rw=r}).catch(function(){})}
+function muatRiwayat(){return call('riwayat').then(function(r){S.rw=r;S.rwAda=1}).catch(function(){})}
+function muatJenis(){return call('daftarJenis').then(function(j){S.jenis=j})}
 function dl(id,arr){return '<datalist id="'+id+'">'+arr.map(function(x){return '<option value="'+esc(x)+'">'}).join('')+'</datalist>'}
 function dlKode(){return '<datalist id="dl_kode">'+S.rw.kode.map(function(x){return '<option value="'+esc(x.kode)+'">'+esc(x.uraian)+'</option>'}).join('')+'</datalist>'}
 function infoKode(i,u){var v=$(i).value.trim(),k=S.rw.kode.filter(function(x){return x.kode===v})[0];$(u).textContent=k?k.uraian:''}
 var kT;function cariKlas(a,b){clearTimeout(kT);kT=setTimeout(function(){call('cariKlas',{q:$('kq').value}).then(function(r){$('kl').innerHTML=r.map(function(x){return '<div data-k="'+esc(x.kode)+'" data-u="'+esc(x.uraian)+'"><b>'+esc(x.kode)+'</b> '+esc(x.uraian)+'</div>'}).join('')||'<div>Tidak ditemukan</div>';Array.prototype.forEach.call($('kl').children,function(d){d.onclick=function(){$(a).value=d.getAttribute('data-k');if($(b))$(b).textContent=d.getAttribute('data-u');tutup2();$(a).dispatchEvent(new Event('input'))}})})},250)}
-function formSM(r){muatRiwayat().then(function(){_formSM(r)})}
-function _formSM(r){r=r||{tgl_terima:hariIni(),sifat:'Biasa'};
+function formSM(r){S.pbk=null;if(S.rwAda||S.luring){if(!S.luring)muatRiwayat();return _formSM(r)}muatRiwayat().then(function(){_formSM(r)})}
+function _formSM(r,ke){r=r||{tgl_terima:hariIni(),sifat:'Biasa'};
  modal('<h3>'+(r.id?'Ubah':'Catat')+' Surat Masuk</h3><div class="baris"><div><label>Tanggal diterima</label><input type="date" id="f_tgl_terima" value="'+esc(r.tgl_terima)+'"></div><div><label>No. berkas</label><input id="f_no_berkas" value="'+esc(r.no_berkas)+'"></div></div>'+
  '<label>Alamat pengirim / asal surat</label><input id="f_alamat_pengirim" list="dl_ap" value="'+esc(r.alamat_pengirim)+'">'+dl('dl_ap',S.rw.alamat_pengirim)+dlKode()+
  '<div class="baris"><div><label>Nomor surat</label><input id="f_no_surat" value="'+esc(r.no_surat)+'"></div><div><label>Tanggal surat</label><input type="date" id="f_tgl_surat" value="'+esc(r.tgl_surat)+'"></div></div>'+
@@ -464,9 +551,18 @@ function _formSM(r){r=r||{tgl_terima:hariIni(),sifat:'Biasa'};
  '<label>Kode klasifikasi</label><div class="baris"><input id="f_kode" list="dl_kode" value="'+esc(r.kode)+'" placeholder="Ketik kode atau tekan Pilih" oninput="infoKode(\'f_kode\',\'f_kodeU\')"><button class="btn alt" onclick="pilihKlas(\'f_kode\',\'f_kodeU\')" style="flex:0">Pilih</button></div><div class="muted" id="f_kodeU"></div>'+
  '<div class="baris"><div><label>Sifat</label><select id="f_sifat">'+['Biasa','Segera','Sangat Segera','Rahasia'].map(function(s){return '<option'+(r.sifat===s?' selected':'')+'>'+s+'</option>'}).join('')+'</select></div><div><label>No. petunjuk</label><input id="f_no_petunjuk" value="'+esc(r.no_petunjuk)+'"></div><div><label>No. paket</label><input id="f_no_paket" value="'+esc(r.no_paket)+'"></div></div>'+
  '<label>Keterangan</label><input id="f_keterangan" value="'+esc(r.keterangan)+'"><label>'+(r.file_id?'Ganti berkas surat (kosongkan bila tetap)':'Berkas surat (PDF/foto, maks 9 MB)')+'</label><input type="file" id="f_file" accept=".pdf,image/*">'+
- '<div style="text-align:right;margin-top:14px"><button class="btn alt" onclick="tutup()">Batal</button> <button class="btn" id="sv" onclick="simpanSM(\''+(r.id||'')+'\')">Simpan</button></div>')}
-var simpanSM=aman(function(id){var d={id:id};['tgl_terima','no_berkas','alamat_pengirim','no_surat','tgl_surat','perihal','kode','sifat','no_petunjuk','no_paket','keterangan'].forEach(function(k){d[k]=$('f_'+k).value});
- $('sv').disabled=true;return baca($('f_file').files[0]).then(function(f){return call('simpanSuratMasuk',{data:d,file:f})}).then(function(r){tutup();toast(id?'Perubahan tersimpan.':'Tersimpan. Ajukan ke Camat/Sekcam agar didisposisi.');pindah('masuk');if(!id)detailSM(r.id)}).catch(function(e){$('sv').disabled=false;throw e})});
+ (r.id?'':'<label>Setelah terkirim</label><select id="f_ke"><option value="">Simpan saja, ajukan nanti</option>'+['Camat','Sekcam'].filter(function(x){return x==='Camat'||S.set.sekcam_boleh_disposisi==='ya'}).map(function(x){return '<option value="'+x+'"'+(ke===x?' selected':'')+'>Langsung ajukan ke '+x+'</option>'}).join('')+'</select>')+
+ '<div style="text-align:right;margin-top:14px;display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap"><button class="btn alt" onclick="tutup()">Batal</button><button class="btn'+(r.id||S.pbk?'':' alt')+'" id="sv" onclick="simpanSM(\''+(r.id||'')+'\')">Simpan</button>'+(r.id||S.pbk?'':'<button class="btn" id="svl" onclick="simpanSM(\'\',1)">Simpan & catat lagi</button>')+'</div>')}
+var simpanSM=aman(function(id,lagi){var d={id:id};['tgl_terima','no_berkas','alamat_pengirim','no_surat','tgl_surat','perihal','kode','sifat','no_petunjuk','no_paket','keterangan'].forEach(function(k){d[k]=$('f_'+k).value});
+ if(!d.perihal.trim()||!d.tgl_terima)throw new Error('Tanggal terima dan perihal wajib diisi.');
+ var ke=$('f_ke')?$('f_ke').value:'',kunci=function(x){['sv','svl'].forEach(function(b){if($(b))$(b).disabled=x})};kunci(true);
+ return baca($('f_file').files[0]).then(function(f){
+  if(id)return call('simpanSuratMasuk',{data:d,file:f}).then(function(){tutup();toast('Perubahan tersimpan.');pindah('masuk')});
+  delete d.id;return masukAntre('sm',d,f,ke).then(function(ok){
+   if(!ok)return call('simpanSuratMasuk',{data:d,file:f,ajukan_ke:ke}).then(function(r){tutup();toast('Tersimpan.'+(r.peringatan?' '+r.peringatan:''),!!r.peringatan);pindah('masuk')});
+   ['alamat_pengirim','perihal'].forEach(function(k){if(d[k]&&S.rw[k].indexOf(d[k])<0)S.rw[k].unshift(d[k])});
+   if(lagi){_formSM({tgl_terima:d.tgl_terima,sifat:'Biasa'},ke);$('modal').scrollTop=0;$('f_alamat_pengirim').focus()}else{tutup();if(S.luring)halamanLuring()}
+   toast(S.luring?'Tersimpan di perangkat. Dikirim saat online.':'Dikirim di latar belakang. Silakan lanjut.')})}).catch(function(e){kunci(false);throw e})});
 var detailSM=aman(function(id){return call('detailSuratMasuk',{id:id}).then(function(r){S.cur=r;var s=r.surat;
  var h='<h3>'+esc(s.perihal)+'</h3><p class="muted">No. agenda '+esc(s.no_urut)+' · diterima '+tgl(s.tgl_terima)+' · '+tgSM(s)+'</p><table><tr><td width="35%">Asal</td><td>'+esc(s.alamat_pengirim)+'</td></tr><tr><td>Nomor / Tgl surat</td><td>'+esc(s.no_surat)+' / '+tgl(s.tgl_surat)+'</td></tr><tr><td>Kode klasifikasi</td><td>'+esc(s.kode)+'</td></tr><tr><td>Sifat</td><td>'+esc(s.sifat)+'</td></tr><tr><td>Keterangan</td><td>'+esc(s.keterangan)+'</td></tr></table>';
  h+='<p>'+(s.file_id?'<button class="btn kecil" onclick="bukaFile(\'sm\',\''+s.id+'\')">📄 Buka berkas surat</button>':'<span class="muted">Belum ada berkas terlampir.</span>')+'</p>';
@@ -519,20 +615,26 @@ function cetakSiap(){return Promise.all(Array.prototype.map.call($('cetak').quer
 /* ===== surat keluar ===== */
 V.keluar=function(){return call('daftarSuratKeluar',{}).then(function(rows){halaman('keluar',rows,adalah('Admin','Kasi','Staf')?'<button class="btn" onclick="formSK()">+ Catat surat keluar</button>':'')})};
 var isiEksSurat=aman(function(sid){return call('ekspedisiSurat',{surat_id:sid}).then(function(e){formIsiEks(e)})});
-function formSK(r){Promise.all([muatRiwayat(),call('daftarJenis').then(function(j){S.jenis=j})]).then(function(){_formSK(r)})}
+var formSK=aman(function(r){S.pbk=null;if((S.rwAda&&S.jenis)||S.luring){if(!S.luring)muatRiwayat();return _formSK(r)}return Promise.all([muatRiwayat(),muatJenis()]).then(function(){_formSK(r)})});
 function polaOf(n){n=String(n||'').trim().toLowerCase();var j=(S.jenis||[]).filter(function(x){return x.nama.toLowerCase()===n})[0];return j?j.pola:''}
-function _formSK(r){S.skE=r||null;r=r||{tanggal:hariIni()};modal('<h3>'+(S.skE?'Edit':'Catat')+' Surat Keluar</h3><div class="baris"><div><label>Tanggal surat</label><input type="date" id="k_tanggal" value="'+esc(r.tanggal)+'" onchange="pratinjau()"></div><div><label>No. berkas</label><input id="k_no_berkas" value="'+esc(r.no_berkas)+'"></div></div>'+
+function _formSK(r,ulang){S.skE=ulang?null:r||null;r=r||{tanggal:hariIni()};modal('<h3>'+(S.skE?'Edit':'Catat')+' Surat Keluar</h3><div class="baris"><div><label>Tanggal surat</label><input type="date" id="k_tanggal" value="'+esc(r.tanggal)+'" onchange="pratinjau()"></div><div><label>No. berkas</label><input id="k_no_berkas" value="'+esc(r.no_berkas)+'"></div></div>'+
  (adalah('Admin')?'<div id="k_unitw" style="display:none"><label>Bidang pembuat surat internal</label><select id="k_unit" onchange="pratinjau()">'+S.units.filter(function(u){return S.skE||u.id!=='U0'}).map(function(u){return '<option value="'+u.id+'"'+(r.unit===u.id?' selected':'')+'>'+esc(u.nama)+'</option>'}).join('')+'</select></div>':'')+
  '<label>Jenis naskah *</label><input id="k_jenis" value="'+esc(r.jenis)+'" list="dl_jenis" placeholder="Pilih / ketik jenis naskah…" oninput="jenisSK()" autocomplete="off">'+dl('dl_jenis',(S.jenis||[]).filter(function(x){return umum()||x.pola==='Internal'}).map(function(x){return x.nama}))+'<label>Alamat penerima</label><input id="k_alamat_penerima" value="'+esc(r.alamat_penerima)+'" list="dl_al">'+dl('dl_al',S.rw.alamat_penerima)+dlKode()+'<label>Perihal</label><input id="k_perihal" value="'+esc(r.perihal)+'" list="dl_pr">'+dl('dl_pr',S.rw.perihal)+
  '<label>Kode klasifikasi</label><div class="baris"><input id="k_kode" value="'+esc(r.kode)+'" list="dl_kode" placeholder="Ketik kode atau tekan Pilih" oninput="infoKode(\'k_kode\',\'k_kodeU\');pratinjau()"><button class="btn alt" style="flex:0" onclick="pilihKlas(\'k_kode\',\'k_kodeU\');setTimeout(function(){},0)">Pilih</button></div><div class="muted" id="k_kodeU"></div>'+
  '<label>Nomor surat</label><div class="baris"><input id="k_no_surat" value="'+esc(r.no_surat)+'" oninput="nsManual(this)" placeholder="Terisi otomatis — boleh diketik / diubah sendiri">'+(S.skE?'':'<button class="btn emas" style="flex:0;white-space:nowrap" onclick="ambilNomor()">Ambil nomor</button>')+'</div><p class="muted" id="k_info">Format otomatis: '+esc(S.set.format_nomor_keluar)+'</p>'+'<label>Nomor referensi (surat yang dibalas, jika ada)</label><input id="k_referensi" value="'+esc(r.referensi)+'" list="dl_ref">'+dl('dl_ref',S.rw.nomor_referensi||[])+'<div class="baris"><div><label>No. petunjuk</label><input id="k_no_petunjuk" value="'+esc(r.no_petunjuk)+'"></div><div><label>No. paket</label><input id="k_no_paket" value="'+esc(r.no_paket)+'"></div></div><label>Keterangan</label><input id="k_keterangan" value="'+esc(r.keterangan)+'"><label>'+(r.file_id?'Ganti berkas surat (kosongkan bila tetap)':'Berkas surat (PDF, maks 9 MB)')+'</label><input type="file" id="k_file" accept=".pdf,image/*">'+
- '<div style="text-align:right;margin-top:14px"><button class="btn alt" onclick="tutup()">Batal</button> <button class="btn" id="ksv" onclick="simpanSK()">Simpan</button></div>');jenisSK()}
+ '<div style="text-align:right;margin-top:14px"><button class="btn alt" onclick="tutup()">Batal</button> <button class="btn" id="ksv" onclick="simpanSK()">Simpan</button></div>');jenisSK();if(ulang&&!r.otomatis&&r.no_surat){$('k_no_surat').value=r.no_surat;$('k_no_surat').setAttribute('data-manual','1')}if(ulang&&r.unit&&$('k_unit'))$('k_unit').value=r.unit}
 function jenisSK(){if(S.skE){if($('k_unitw'))$('k_unitw').style.display='block';$('k_info').textContent='Nomor surat tidak berubah otomatis saat diedit. Ketik sendiri bila perlu diperbaiki.';return}var pl=polaOf($('k_jenis').value);if($('k_unitw'))$('k_unitw').style.display=pl==='Internal'?'block':'none';$('k_info').textContent=!pl?'Pilih jenis naskah dari daftar.':pl==='SK'?'Pola SK: '+S.set.format_nomor_sk+' (nomor SK dihitung sendiri). Kode klasifikasi boleh dikosongkan.':pl==='Eksternal'?'Nomor tingkat Kecamatan, tanpa kode bidang (contoh 400.10.2.4/KEC/SL/41).':'Nomor per bidang (contoh 400.10.2.4/KEC/SL/PEM/260).';$('k_no_surat').removeAttribute('data-manual');pratinjau()}
 function ambilNomor(){var e=$('k_no_surat');e.removeAttribute('data-manual');e.value='';var pl=polaOf($('k_jenis').value);if(!pl)return toast('Pilih jenis naskah dulu.',true);if(pl!=='SK'&&!$('k_kode').value.trim())return toast('Isi kode klasifikasi dulu.',true);pratinjau()}
 function nsManual(e){e.setAttribute('data-manual',e.value&&e.value!==e.getAttribute('data-auto')?'1':'')}
-var pT;function pratinjau(){clearTimeout(pT);pT=setTimeout(function(){if(S.skE||!$('k_kode'))return;var k=$('k_kode').value.trim(),jn=$('k_jenis').value,pl=polaOf(jn);if(!pl||(!k&&pl!=='SK')||$('k_no_surat').getAttribute('data-manual'))return;call('pratinjauNomor',{jenis:jn,kode:k,unit:$('k_unit')?$('k_unit').value:'',tanggal:$('k_tanggal').value}).then(function(r){if(!$('k_no_surat').getAttribute('data-manual')){$('k_no_surat').value=r.nomor;$('k_no_surat').setAttribute('data-auto',r.nomor)}})},300)}
+var pT;function pratinjau(){clearTimeout(pT);pT=setTimeout(function(){if(S.skE||!$('k_kode'))return;var k=$('k_kode').value.trim(),jn=$('k_jenis').value,pl=polaOf(jn);if(!pl||(!k&&pl!=='SK')||$('k_no_surat').getAttribute('data-manual'))return;call('pratinjauNomor',{jenis:jn,kode:k,unit:$('k_unit')?$('k_unit').value:'',tanggal:$('k_tanggal').value}).then(function(r){if(!$('k_no_surat').getAttribute('data-manual')){$('k_no_surat').value=r.nomor;$('k_no_surat').setAttribute('data-auto',r.nomor)}}).catch(function(){})},300)}
 var simpanSK=aman(function(){var d={jenis:$('k_jenis').value,referensi:$('k_referensi').value,no_surat:$('k_no_surat').value,otomatis:$('k_no_surat').getAttribute('data-manual')?'':'1'};['tanggal','no_berkas','alamat_penerima','perihal','kode','no_petunjuk','no_paket','keterangan'].forEach(function(k){d[k]=$('k_'+k).value});if($('k_unit'))d.unit=$('k_unit').value;var ed=S.skE;if(ed)d.id=ed.id;
- $('ksv').disabled=true;return baca($('k_file').files[0]).then(function(f){return call('simpanSuratKeluar',{data:d,file:f})}).then(function(r){tutup();if(ed){toast('Perubahan tersimpan.');pindah('keluar');return}toast('Tersimpan. Nomor: '+r.nomor+'. Lanjut isi data ekspedisi.');pindah('keluar');return isiEksSurat(r.id)}).catch(function(e){$('ksv').disabled=false;throw e})});
+ if(!d.perihal.trim()||!d.tanggal)throw new Error('Tanggal dan perihal wajib diisi.');
+ if(!ed){var pl=polaOf(d.jenis);if(!pl)throw new Error('Pilih jenis naskah dari daftar.');if(d.otomatis&&pl!=='SK'&&!d.kode.trim())throw new Error('Isi kode klasifikasi untuk nomor otomatis, atau ketik nomor surat sendiri.');if(d.otomatis)d.no_surat=''}
+ $('ksv').disabled=true;return baca($('k_file').files[0]).then(function(f){
+  if(ed)return call('simpanSuratKeluar',{data:d,file:f}).then(function(){tutup();toast('Perubahan tersimpan.');pindah('keluar')});
+  return masukAntre('sk',d,f).then(function(ok){
+   if(!ok)return call('simpanSuratKeluar',{data:d,file:f}).then(function(r){tutup();toast('Tersimpan. Nomor: '+r.nomor+'. Lanjut isi data ekspedisi.');pindah('keluar');return isiEksSurat(r.id)});
+   tutup();if(S.luring)halamanLuring();toast(S.luring?'Tersimpan di perangkat. Nomor surat diberikan setelah online.':'Dikirim di latar belakang. Nomor surat muncul di pemberitahuan setelah selesai.')})}).catch(function(e){if($('ksv'))$('ksv').disabled=false;throw e})});
 var hapusSK=aman(function(id){if(!confirm('Hapus surat keluar ini? Data ekspedisi, arsip, dan berkasnya ikut terhapus.'))return;return call('hapusSuratKeluar',{id:id}).then(function(){toast('Surat keluar dihapus.');pindah('keluar')})});
 
 /* ===== ekspedisi ===== */
@@ -620,10 +722,10 @@ function gambarSiap(){var e=$('siap');if(!e)return;if(!window.ARSILA_API){e.styl
 var baruCopot=false;
 function langkahCopot(){if(iOS())return ['Tekan lama ikon ARSILA di layar utama.','Pilih <b>Hapus App</b> atau <b>Hapus Bookmark</b>.'];if(/Android/.test(navigator.userAgent))return ['Tutup ARSILA, lalu tekan lama ikonnya di layar utama.','Pilih <b>Uninstal</b> atau <b>Hapus</b>.'];return ['Buka ARSILA dari ikonnya di laptop.','Tekan menu <b>⋮</b> di kanan atas jendela.','Pilih <b>Uninstal ARSILA</b>.']}
 /* browser tidak mengizinkan aplikasi web menghapus dirinya: notifikasi diputus di sini, ikon dihapus pengguna */
-var copot=aman(function(){if(!confirm('Matikan notifikasi dan lepas ARSILA dari perangkat ini? Data surat dan akun tetap aman.'))return;toast('Mematikan notifikasi…');var l=pushLokal();
+var copot=aman(function(){if(!confirm('Matikan notifikasi dan lepas ARSILA dari perangkat ini? Data surat dan akun tetap aman.'))return;return dbT('antre',0,function(t){return t.getAll()}).catch(function(){return []}).then(function(a){var n=a.filter(function(x){return x.status!=='selesai'}).length;if(n)throw new Error('Masih ada '+n+' surat yang belum terkirim di perangkat ini. Masuk dan tunggu sampai terkirim dulu.');return dbT('akun',1,function(t){t.clear()}).catch(function(){})}).then(function(){toast('Mematikan notifikasi…');var l=pushLokal();
  return Promise.resolve(l&&S.sid?call('hapusPerangkat',{fid:l.fid}).catch(function(){}):0).then(function(){return l?batas(siapFB().then(function(f){return f.M.unregister(f.g)}),10000,'x').catch(function(){}):0}).then(function(){
   if(!('serviceWorker' in navigator))return;return navigator.serviceWorker.getRegistration().then(function(r){return r&&r.pushManager?r.pushManager.getSubscription():null}).then(function(s){return s?s.unsubscribe():true}).then(function(ok){if(ok===false)throw new Error('Notifikasi belum bisa dimatikan. Periksa internet, lalu coba lagi.')})}).then(function(){
-  ['arsila_push','arsila_mau','arsila_pasang'].forEach(function(k){try{localStorage.removeItem(k)}catch(e){}});baruCopot=true;toast('Notifikasi dimatikan di perangkat ini.');gambarSiap()})});
+  ['arsila_push','arsila_mau','arsila_pasang'].forEach(function(k){try{localStorage.removeItem(k)}catch(e){}});baruCopot=true;toast('Notifikasi dimatikan di perangkat ini.');gambarSiap()})})});
 var instal=aman(function(){if(!IP){caraInstal=!caraInstal;gambarSiap();return}var x=IP;return Promise.resolve(x.prompt()).then(function(){return x.userChoice}).then(function(r){IP=null;if(r&&r.outcome==='accepted'){try{localStorage.setItem('arsila_pasang','1')}catch(e){}}gambarSiap()})});
 /* izin diminta sebelum masuk; perangkat didaftarkan ke akun begitu pengguna masuk */
 var izinAwal=aman(function(){return Promise.resolve(Notification.requestPermission()).then(function(p){if(p==='granted'){mauPush(1);toast('Notifikasi diizinkan. Silakan masuk dengan akun Anda.')}gambarSiap();if(p!=='granted'){caraIzin();throw new Error('Notifikasi masih diblokir di HP ini.')}})});
