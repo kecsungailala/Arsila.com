@@ -91,8 +91,8 @@ table{width:100%;border-collapse:collapse;background:#fff}th{background:#F1E7EA;
 /* lembar disposisi cetak */
 #cetak{display:none}
 @media print{html,body{background:#fff!important}body>*:not(#cetak){display:none!important}#cetak{display:block!important}}
-.ld{font-family:'Times New Roman',serif;color:#000;padding:10px 20px;font-size:13px}.ld table{border:1.5px solid #000}.ld td{border:1px solid #000;background:#fff}
-.ld .kop{display:flex;align-items:center;gap:12px;border-bottom:3px double #000;padding-bottom:8px;margin-bottom:10px}.ld .kop img{height:70px}.ld .kop div{flex:1;text-align:center;line-height:1.25}
+.ld{box-sizing:border-box;font-family:'Times New Roman',serif;color:#000;padding:9mm 10mm;font-size:14.5px;line-height:1.35}.ld table{border:1.5px solid #000}.ld td{border:1px solid #000;background:#fff}
+.ld .kop{display:flex;align-items:center;gap:12px;border-bottom:3px double #000;padding-bottom:8px;margin-bottom:10px}.ld .kop img{height:70px}.ld .kop div{flex:1;text-align:center;line-height:1.3;font-family:Arial,Helvetica,sans-serif}.ld .kop span,.ld .kop b{display:block}.ld .k1{font-size:16.5px}.ld .k2{font-size:21px}.ld .k3{font-size:12px;white-space:nowrap}
 
 .t-Dikembalikan{background:#FBE1DF;color:var(--bahaya)}.t-Dialihkan{background:#E8E3F4;color:#4B3B8F}.t-Menunggu_Ekspedisi,.t-Belum_diisi{background:#FFF1CF;color:#8A5B00}.t-Terkirim{background:#DDF1E6;color:var(--ok)}
 /* tampilan buku: mengikuti Format Agenda Surat */
@@ -259,7 +259,7 @@ document.addEventListener('DOMContentLoaded',function(){
  
  var f=document.createElement('link');f.rel='stylesheet';f.href='https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&family=JetBrains+Mono:wght@700&display=swap';document.head.appendChild(f);
  $('modal').addEventListener('click',function(e){if(e.target===$('modal'))tutup()});
- Array.prototype.forEach.call(document.querySelectorAll('.ver'),function(e){e.textContent=VERSI+' ('+SERVER_BANGUN+')'});
+ Array.prototype.forEach.call(document.querySelectorAll('.ver'),function(e){e.textContent=VERSI+' ('+SERVER_BANGUN+'b)'});
  try{S.depan=JSON.parse(localStorage.getItem('arsila_depan'))||null}catch(e){}pasangLatar();
  gambarSiap();muatDepan();
  if(S.sid)mulai();
@@ -618,12 +618,15 @@ var cetakLD=aman(function(){toast('Menyiapkan lembar disposisi…');return call(
 function susunLD(t){var s=S.cur.surat,d=S.cur.disposisi.filter(function(x){return x.status!=='Dialihkan'});var tujuan=S.units.filter(function(u){return u.id!=='U0'});
  var dipilih={};d.forEach(function(x){dipilih[x.kepada_unit]=1});var ins={};d.forEach(function(x){String(x.instruksi).split('; ').forEach(function(i){ins[i]=1})});
  var kt=function(b){return '<span style="font-family:monospace">['+(b?'✓':'&nbsp;')+']</span> '};
- var h='<div class="ld"><div class="kop"><img src="'+ASET.inhu+'"><div><b style="font-size:16px">PEMERINTAH KABUPATEN INDRAGIRI HULU<br>KECAMATAN SUNGAI LALA</b></div><img src="'+ASET.kec+'"></div><h3 style="text-align:center;text-decoration:underline">LEMBAR DISPOSISI</h3>'+
+ var h='<div class="ld"><div class="kop"><img src="'+ASET.inhu+'"><div><span class="k1">PEMERINTAH KABUPATEN INDRAGIRI HULU</span><b class="k2">KECAMATAN SUNGAI LALA</b><span class="k3">Jalan Jenderal Sudirman Nomor 1, Kelawat, Indragiri Hulu, Riau 29359</span><span class="k3">Laman https://kecsungailala.inhukab.go.id, Pos-el kantorcamatsungailala1@gmail.com</span></div><img src="'+ASET.kec+'"></div><h3 style="text-align:center;text-decoration:underline;margin:0 0 10px">LEMBAR DISPOSISI</h3>'+
  '<table><tr><td width="50%">Surat dari : '+esc(s.alamat_pengirim)+'<br>Nomor : '+esc(s.no_surat)+'<br>Tgl. Surat : '+tgl(s.tgl_surat)+'</td><td>Diterima Tgl. : '+tgl(s.tgl_terima)+'<br>No. Agenda : '+esc(s.no_urut)+'<br>Sifat : '+esc(s.sifat)+'</td></tr>'+
  '<tr><td colspan="2">Perihal : '+esc(s.perihal)+'</td></tr><tr><td>Diteruskan kepada Sdr :<br>'+tujuan.map(function(u){return kt(dipilih[u.id])+esc(u.nama)}).join('<br>')+'</td><td>Dengan hormat harap :<br>'+['Tanggapan dan saran','Proses lebih lanjut','Koordinasi / konfirmasikan'].map(function(i){return kt(ins[i])+i}).join('<br>')+'</td></tr>'+
  '<tr><td>Catatan :<br>'+d.map(function(x){return esc(x.catatan)}).filter(Boolean).join('<br>')+'<br><br></td><td style="text-align:center">'+esc(S.set.tempat_ttd)+', '+(t.tgl?tglPanjang(t.tgl):'……………………')+'<br>'+(t.peran==='Sekcam'?'a.n. CAMAT SUNGAI LALA<br>SEKRETARIS CAMAT':'CAMAT SUNGAI LALA')+'<div class="ttd">'+(t.img?'<img src="'+t.img+'">':'')+'</div><b><u>'+esc(t.nama)+'</u></b>'+(t.nip?'<br>NIP. '+esc(t.nip):'')+'</td></tr></table></div>';
  $('cetak').innerHTML=h;return cetakSiap()}
-function cetakSiap(){return Promise.all(Array.prototype.map.call($('cetak').querySelectorAll('img'),function(g){return g.decode?g.decode().catch(function(){}):0})).then(function(){window.print()})}
+function cetakSiap(){return Promise.all(Array.prototype.map.call($('cetak').querySelectorAll('img'),function(g){return g.decode?g.decode().catch(function(){}):0})).then(function(){pasKertas();window.print()})}
+/* halaman cetak: lebar 21 cm, tinggi mengikuti isi lembar disposisi */
+function pasKertas(){var c=$('cetak'),l=c.firstElementChild,k=$('kertas');if(!l)return;c.style.cssText='display:block;position:absolute;left:-9999px;top:0;width:210mm';var t=Math.ceil(l.getBoundingClientRect().height*25.4/96)+2;c.style.cssText='';
+ if(!k){k=document.createElement('style');k.id='kertas';document.head.appendChild(k)}k.textContent='@page{size:210mm '+t+'mm;margin:0}@media print{html,body{margin:0!important;padding:0!important;min-height:0!important;height:auto!important}.ld{width:210mm;break-inside:avoid}}'}
 
 /* ===== surat keluar ===== */
 V.keluar=function(){return muatTahun().then(function(){return call('daftarSuratKeluar',{tahun:thn()})}).then(function(rows){halaman('keluar',rows,adalah('Admin','Kasi','Staf')?'<button class="btn" onclick="formSK()">+ Catat surat keluar</button>':'')})};
